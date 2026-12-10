@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: trustvault-backend
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: trustvault-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_PATH
+        value: /var/data/trustvault.db
+      - key: VAULT_STORAGE_DIR
+        value: /var/data/vault_files
+      - key: MAX_UPLOAD_MB
+        value: "25"
+      - key: ADMIN_BOOTSTRAP_PASSCODE
+        generateValue: true

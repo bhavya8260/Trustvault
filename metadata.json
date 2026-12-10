@@ -1,0 +1,6 @@
+{
+  "name": "TrustVault",
+  "description": "Secure document-sharing vault with strict server-side authorization, instant access revocation, and a tamper-evident append-only audit trail.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
