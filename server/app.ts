@@ -234,11 +234,18 @@ export function createApiApp(config: AppConfig): express.Express {
     next();
   });
 
+const VERCEL_PREVIEW_ORIGIN_RE = /^https:\/\/trustvault(?:-[a-z0-9-]+)?\.vercel\.app$/i;
+
+function isTrustedOrigin(normalizedOrigin: string | null, allowedOrigins: Set<string>): boolean {
+  if (!normalizedOrigin) return false;
+  return allowedOrigins.has(normalizedOrigin) || VERCEL_PREVIEW_ORIGIN_RE.test(normalizedOrigin);
+}
+
   // Strict allowlist CORS for split Vercel frontend <-> Render backend deployment
   app.use('/api', (req, res, next) => {
     const rawOrigin = typeof req.headers.origin === 'string' ? req.headers.origin : undefined;
     const normalizedOrigin = rawOrigin ? normalizeOrigin(rawOrigin) : null;
-    const isAllowedOrigin = normalizedOrigin !== null && allowedOrigins.has(normalizedOrigin);
+    const isAllowedOrigin = isTrustedOrigin(normalizedOrigin, allowedOrigins);
 
     if (isAllowedOrigin && normalizedOrigin) {
       res.setHeader('Access-Control-Allow-Origin', normalizedOrigin);
@@ -357,7 +364,7 @@ export function createApiApp(config: AppConfig): express.Express {
 
     const origin = req.headers.origin;
     const normalizedOrigin = typeof origin === 'string' ? normalizeOrigin(origin) : null;
-    if (normalizedOrigin && allowedOrigins.has(normalizedOrigin)) {
+    if (isTrustedOrigin(normalizedOrigin, allowedOrigins)) {
       next();
       return;
     }

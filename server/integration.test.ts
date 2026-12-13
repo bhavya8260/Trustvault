@@ -473,6 +473,18 @@ test('CORS allows configured Vercel and Render origins and rejects untrusted ori
     assert.equal(healthRender.status, 200);
     assert.equal(healthRender.headers.get('access-control-allow-origin'), renderOrigin);
 
+    // Allowed TrustVault Vercel preview deployment origin
+    const previewOrigin = 'https://trustvault-git-main-preview.vercel.app';
+    const preflightPreview = await fetch(`${baseUrl}/api/auth/status`, {
+      method: 'OPTIONS',
+      headers: {
+        Origin: previewOrigin,
+        'Access-Control-Request-Method': 'POST',
+      },
+    });
+    assert.equal(preflightPreview.status, 204);
+    assert.equal(preflightPreview.headers.get('access-control-allow-origin'), previewOrigin);
+
     // Untrusted origin preflight is rejected without ACAO header
     const untrustedPreflight = await fetch(`${baseUrl}/api/auth/status`, {
       method: 'OPTIONS',
@@ -483,6 +495,17 @@ test('CORS allows configured Vercel and Render origins and rejects untrusted ori
     });
     assert.equal(untrustedPreflight.status, 403);
     assert.equal(untrustedPreflight.headers.get('access-control-allow-origin'), null);
+
+    // Lookalike vercel origin is also rejected
+    const lookalikePreflight = await fetch(`${baseUrl}/api/auth/status`, {
+      method: 'OPTIONS',
+      headers: {
+        Origin: 'https://evil-trustvault.vercel.app',
+        'Access-Control-Request-Method': 'POST',
+      },
+    });
+    assert.equal(lookalikePreflight.status, 403);
+    assert.equal(lookalikePreflight.headers.get('access-control-allow-origin'), null);
   } finally {
     await harness.close();
   }

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Upload, X, FileText } from 'lucide-react';
-import { ApiError, formatBytes, uploadDocument } from '../lib/api';
+import { ApiError, formatBytes, materializeFileForUpload, uploadDocument } from '../lib/api';
 import type { OwnedDocument } from '../types';
 import { UiverseButton } from './UiverseButton';
 
@@ -40,12 +40,22 @@ export function UploadModal({ open, onClose, onUploaded }: UploadModalProps) {
 
   if (!open) return null;
 
-  function handleSelectedFile(selected: File | null) {
+  async function handleSelectedFile(selected: File | null) {
     setError(null);
     if (!selected) return;
-    setFile(selected);
-    if (!title.trim()) {
-      setTitle(selected.name);
+    try {
+      const stable = await materializeFileForUpload(selected);
+      setFile(stable);
+      if (!title.trim()) {
+        setTitle(stable.name);
+      }
+    } catch (err) {
+      setFile(null);
+      setError(
+        err instanceof ApiError
+          ? err.message
+          : 'Unable to read the selected file on this device. Please choose the file again.',
+      );
     }
   }
 
@@ -127,7 +137,11 @@ export function UploadModal({ open, onClose, onUploaded }: UploadModalProps) {
                 ref={fileInputRef}
                 id="vault-file-input"
                 type="file"
-                onChange={(e) => handleSelectedFile(e.target.files?.[0] ?? null)}
+                onChange={(e) => {
+                  const chosen = e.target.files?.[0] ?? null;
+                  e.target.value = '';
+                  void handleSelectedFile(chosen);
+                }}
                 className="sr-only"
               />
               {file ? (
@@ -141,25 +155,23 @@ export function UploadModal({ open, onClose, onUploaded }: UploadModalProps) {
                       </p>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className="ml-3 text-xs font-medium text-blue-700 hover:text-blue-900 whitespace-nowrap shrink-0"
+                  <label
+                    htmlFor="vault-file-input"
+                    className="ml-3 text-xs font-medium text-blue-700 hover:text-blue-900 whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Change file
-                  </button>
+                  </label>
                 </div>
               ) : (
                 <div className="space-y-2">
                   <Upload className="w-6 h-6 text-slate-400 mx-auto" aria-hidden="true" />
                   <div className="text-sm text-slate-700">
-                    <button
-                      type="button"
-                      onClick={() => fileInputRef.current?.click()}
-                      className="font-medium text-blue-700 hover:text-blue-900 underline underline-offset-2"
+                    <label
+                      htmlFor="vault-file-input"
+                      className="font-medium text-blue-700 hover:text-blue-900 underline underline-offset-2 cursor-pointer"
                     >
                       Choose a file
-                    </button>{' '}
+                    </label>{' '}
                     or drag and drop here
                   </div>
                   <p className="text-xs text-slate-500">

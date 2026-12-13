@@ -138,16 +138,63 @@ export async function fetchDocuments(): Promise<{
   return requestJson('/api/documents');
 }
 
+async function ensureBackendAwake(): Promise<void> {
+  if (!getApiBaseUrl()) return;
+  const url = apiUrl('/api/health');
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      const res = await fetch(url, { method: 'GET', credentials: 'include', cache: 'no-store' });
+      if (res.ok) return;
+    } catch {
+      // Retry once if Render is waking from cold start
+    }
+    if (attempt === 0) {
+      await new Promise((resolve) => window.setTimeout(resolve, 1500));
+    }
+  }
+}
+
+export async function materializeFileForUpload(file: File, maxBytes = 25 * 1024 * 1024): Promise<File> {
+  if (file.size > maxBytes) {
+    return file;
+  }
+  try {
+    const buffer = await file.arrayBuffer();
+    return new File([buffer], file.name || 'document', {
+      type: file.type || 'application/octet-stream',
+      lastModified: file.lastModified || Date.now(),
+    });
+  } catch {
+    throw new ApiError(
+      400,
+      'Unable to read the selected file on this device. Please choose a local file or re-select it.',
+    );
+  }
+}
+
 export async function uploadDocument(file: File, title: string): Promise<{ document: OwnedDocument }> {
+  const stableFile = await materializeFileForUpload(file);
+  await ensureBackendAwake();
+
   const formData = new FormData();
-  formData.append('file', file);
+  formData.append('file', stableFile, stableFile.name);
   if (title.trim()) {
     formData.append('title', title.trim());
   }
-  return requestJson('/api/documents', {
-    method: 'POST',
-    body: formData,
-  });
+  try {
+    return await requestJson('/api/documents', {
+      method: 'POST',
+      body: formData,
+    });
+  } catch (err) {
+    if (err instanceof ApiError) {
+      throw err;
+    }
+    throw new ApiError(
+      0,
+      'Could not reach the TrustVault upload server. Please check your connection and try again.',
+    );
+  }
 }
 
 export async function fetchDocumentDetail(documentId: string): Promise<DocumentDetailResponse> {
