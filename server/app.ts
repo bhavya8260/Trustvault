@@ -74,12 +74,38 @@ const TEXT_EXTENSIONS = new Set([
   '.env',
 ]);
 
+export const DEFAULT_CORS_ORIGINS = [
+  'https://trustvault-pi-cyan.vercel.app',
+  'https://trustvault-nbx0.onrender.com',
+];
+
+export function normalizeOrigin(raw: string): string | null {
+  try {
+    const url = new URL(raw.trim());
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+      return null;
+    }
+    return url.origin;
+  } catch {
+    return null;
+  }
+}
+
+export function parseCorsOrigins(raw: string | undefined): string[] {
+  if (!raw) return [];
+  return raw
+    .split(',')
+    .map((entry) => normalizeOrigin(entry))
+    .filter((entry): entry is string => entry !== null);
+}
+
 export interface AppConfig {
   db: Database.Database;
   storageDir: string;
   maxUploadBytes?: number;
   adminBootstrapPasscode?: string;
   disableRateLimit?: boolean;
+  corsOrigins?: string[];
 }
 
 interface AuthedRequest extends Request {
@@ -195,10 +221,44 @@ export function createApiApp(config: AppConfig): express.Express {
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
 
+  const allowedOrigins = new Set<string>(
+    [...DEFAULT_CORS_ORIGINS, ...(config.corsOrigins ?? parseCorsOrigins(process.env.CORS_ORIGINS))]
+      .map((origin) => normalizeOrigin(origin))
+      .filter((origin): origin is string => origin !== null),
+  );
+
   // Security headers on all API responses (without X-Frame-Options so preview iframe works cleanly)
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+  });
+
+  // Strict allowlist CORS for split Vercel frontend <-> Render backend deployment
+  app.use('/api', (req, res, next) => {
+    const rawOrigin = typeof req.headers.origin === 'string' ? req.headers.origin : undefined;
+    const normalizedOrigin = rawOrigin ? normalizeOrigin(rawOrigin) : null;
+    const isAllowedOrigin = normalizedOrigin !== null && allowedOrigins.has(normalizedOrigin);
+
+    if (isAllowedOrigin && normalizedOrigin) {
+      res.setHeader('Access-Control-Allow-Origin', normalizedOrigin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Credentials', 'true');
+      res.setHeader('Access-Control-Allow-Methods', 'GET,HEAD,POST,PUT,PATCH,DELETE,OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+      res.setHeader('Access-Control-Expose-Headers', 'Content-Disposition, Content-Type');
+      res.setHeader('Access-Control-Max-Age', '86400');
+    }
+
+    if (req.method.toUpperCase() === 'OPTIONS') {
+      if (rawOrigin && !isAllowedOrigin) {
+        res.status(403).json({ error: 'CORS origin not allowed' });
+        return;
+      }
+      res.status(204).end();
+      return;
+    }
+
     next();
   });
 
@@ -296,6 +356,12 @@ export function createApiApp(config: AppConfig): express.Express {
     }
 
     const origin = req.headers.origin;
+    const normalizedOrigin = typeof origin === 'string' ? normalizeOrigin(origin) : null;
+    if (normalizedOrigin && allowedOrigins.has(normalizedOrigin)) {
+      next();
+      return;
+    }
+
     const expectedHost = (req.headers['x-forwarded-host'] as string | undefined) || req.headers.host;
     if (origin && expectedHost) {
       try {

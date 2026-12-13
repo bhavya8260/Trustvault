@@ -445,3 +445,45 @@ test('End-to-end security guarantees G1, G2, G3, G4, and G5 hold across all HTTP
     await harness.close();
   }
 });
+
+test('CORS allows configured Vercel and Render origins and rejects untrusted origins', async () => {
+  const harness = await createHarness();
+  const { baseUrl } = harness;
+  const vercelOrigin = 'https://trustvault-pi-cyan.vercel.app';
+  const renderOrigin = 'https://trustvault-nbx0.onrender.com';
+
+  try {
+    // Allowed Vercel preflight
+    const preflightVercel = await fetch(`${baseUrl}/api/auth/status`, {
+      method: 'OPTIONS',
+      headers: {
+        Origin: vercelOrigin,
+        'Access-Control-Request-Method': 'POST',
+        'Access-Control-Request-Headers': 'Content-Type, Authorization, X-Requested-With',
+      },
+    });
+    assert.equal(preflightVercel.status, 204);
+    assert.equal(preflightVercel.headers.get('access-control-allow-origin'), vercelOrigin);
+    assert.equal(preflightVercel.headers.get('access-control-allow-credentials'), 'true');
+
+    // Allowed Render origin GET
+    const healthRender = await fetch(`${baseUrl}/api/health`, {
+      headers: { Origin: renderOrigin },
+    });
+    assert.equal(healthRender.status, 200);
+    assert.equal(healthRender.headers.get('access-control-allow-origin'), renderOrigin);
+
+    // Untrusted origin preflight is rejected without ACAO header
+    const untrustedPreflight = await fetch(`${baseUrl}/api/auth/status`, {
+      method: 'OPTIONS',
+      headers: {
+        Origin: 'https://evil.example',
+        'Access-Control-Request-Method': 'POST',
+      },
+    });
+    assert.equal(untrustedPreflight.status, 403);
+    assert.equal(untrustedPreflight.headers.get('access-control-allow-origin'), null);
+  } finally {
+    await harness.close();
+  }
+});

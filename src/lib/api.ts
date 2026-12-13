@@ -10,6 +10,34 @@ import type {
   SharedDocument,
 } from '../types';
 
+const DEFAULT_PROD_API_ORIGIN = 'https://trustvault-nbx0.onrender.com';
+
+export function getApiBaseUrl(): string {
+  const configured = (import.meta.env.VITE_API_URL as string | undefined)?.trim().replace(/\/+$/, '');
+  if (configured) {
+    return configured;
+  }
+  if (typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app')) {
+    return DEFAULT_PROD_API_ORIGIN;
+  }
+  return '';
+}
+
+export function apiUrl(path: string): string {
+  const base = getApiBaseUrl();
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  return base ? `${base}${normalizedPath}` : normalizedPath;
+}
+
+export function resolveAbsoluteApiUrl(path: string): string {
+  const resolved = apiUrl(path);
+  if (/^https?:\/\//i.test(resolved)) {
+    return resolved;
+  }
+  const origin = typeof window !== 'undefined' ? window.location.origin : '';
+  return `${origin}${resolved}`;
+}
+
 // In-memory session token only (never persisted to localStorage or sessionStorage).
 // Server-issued HttpOnly cookie handles persistence across page reloads.
 let memorySessionToken: string | null = null;
@@ -47,7 +75,7 @@ async function requestJson<T>(url: string, init: RequestInit = {}): Promise<T> {
     Object.assign(headers, init.headers as Record<string, string>);
   }
 
-  const res = await fetch(url, {
+  const res = await fetch(apiUrl(url), {
     ...init,
     headers,
     credentials: 'include',
@@ -130,7 +158,7 @@ export async function fetchDocumentPreviewBlob(documentId: string): Promise<{
   blob: Blob;
   contentType: string;
 }> {
-  const res = await fetch(`/api/documents/${encodeURIComponent(documentId)}/view`, {
+  const res = await fetch(apiUrl(`/api/documents/${encodeURIComponent(documentId)}/view`), {
     method: 'GET',
     headers: buildHeaders(),
     credentials: 'include',
@@ -146,7 +174,7 @@ export async function fetchDocumentPreviewBlob(documentId: string): Promise<{
 }
 
 export async function downloadDocumentFile(documentId: string, fallbackFilename: string): Promise<void> {
-  const res = await fetch(`/api/documents/${encodeURIComponent(documentId)}/download`, {
+  const res = await fetch(apiUrl(`/api/documents/${encodeURIComponent(documentId)}/download`), {
     method: 'GET',
     headers: buildHeaders(),
     credentials: 'include',

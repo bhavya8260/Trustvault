@@ -2,7 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
-import { createApiApp } from './server/app.ts';
+import { createApiApp, DEFAULT_CORS_ORIGINS, parseCorsOrigins } from './server/app.ts';
 import { openDatabase } from './server/db/migrations.ts';
 
 async function startServer(): Promise<void> {
@@ -11,12 +11,17 @@ async function startServer(): Promise<void> {
   const storageDir = process.env.VAULT_STORAGE_DIR || path.resolve(process.cwd(), 'data/vault_files');
   const maxUploadMb = Number.parseInt(process.env.MAX_UPLOAD_MB || '25', 10);
 
+  const corsOrigins = Array.from(
+    new Set([...DEFAULT_CORS_ORIGINS, ...parseCorsOrigins(process.env.CORS_ORIGINS)]),
+  );
+
   const db = openDatabase(dbPath);
   const app = createApiApp({
     db,
     storageDir,
     maxUploadBytes: (Number.isFinite(maxUploadMb) ? maxUploadMb : 25) * 1024 * 1024,
     adminBootstrapPasscode: process.env.ADMIN_BOOTSTRAP_PASSCODE,
+    corsOrigins,
   });
 
   const isProd = process.env.NODE_ENV === 'production';

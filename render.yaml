@@ -20,5 +20,7 @@ services:
         value: /var/data/vault_files
       - key: MAX_UPLOAD_MB
         value: "25"
+      - key: CORS_ORIGINS
+        value: https://trustvault-pi-cyan.vercel.app,https://trustvault-nbx0.onrender.com
       - key: ADMIN_BOOTSTRAP_PASSCODE
         generateValue: true

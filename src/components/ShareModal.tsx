@@ -5,6 +5,7 @@ import {
   fetchDocumentShares,
   formatTimestamp,
   grantDocumentShare,
+  resolveAbsoluteApiUrl,
   revokeDocumentShare,
   updateDocumentShare,
 } from '../lib/api';
@@ -82,7 +83,7 @@ export function ShareModal({ document: doc, onClose, onSharesChanged }: ShareMod
       setLatestTokenLink({
         email: res.share.recipient_email,
         directUrl: `${window.location.origin}${res.directUrl}`,
-        tokenViewUrl: `${window.location.origin}/api/shares/token/${res.shareToken}/view`,
+        tokenViewUrl: resolveAbsoluteApiUrl(`/api/shares/token/${res.shareToken}/view`),
       });
       const updated = await fetchDocumentShares(doc.id);
       setShares(updated.shares);
