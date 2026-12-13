@@ -12,6 +12,8 @@ import {
   UploadCloud,
   UserCheck,
 } from 'lucide-react';
+import { SectionVantaRiftGameplay } from '../shaders/aura-weekly-november-2026/SectionVantaRiftGameplay';
+import '../shaders/threeui.css';
 import { UiverseButton } from './UiverseButton';
 
 interface LandingPageProps {
@@ -96,15 +98,15 @@ const PIPELINE_CHECKS = [
 
 export function LandingPage({ onNavigateAuth }: LandingPageProps) {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+    <div className="min-h-screen bg-[#050c11] text-[#e8dfd4] flex flex-col">
       {/* Top navigation */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+      <header className="sticky top-0 z-30 bg-[#050c11]/95 backdrop-blur border-b border-[#d8dcd5]/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <a
             href="#top"
-            className="flex items-center gap-2.5 text-slate-900 whitespace-nowrap shrink-0"
+            className="flex items-center gap-2.5 text-[#f4efe8] whitespace-nowrap shrink-0"
           >
-            <ShieldCheck className="w-6 h-6 text-blue-700 shrink-0" aria-hidden="true" />
+            <ShieldCheck className="w-6 h-6 text-[#9cd9dc] shrink-0" aria-hidden="true" />
             <span
               className="font-semibold text-xl tracking-tight"
               style={{ fontFamily: 'var(--font-display)' }}
@@ -113,23 +115,29 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
             </span>
           </a>
 
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600" aria-label="Landing navigation">
-            <a href="#guarantees" className="hover:text-slate-900 transition-colors">
+          <nav
+            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#c4d1d4]"
+            aria-label="Landing navigation"
+          >
+            <a href="#guarantees" className="hover:text-[#9cd9dc] transition-colors">
               Security Guarantees
             </a>
-            <a href="#workflow" className="hover:text-slate-900 transition-colors">
+            <a href="#interactive-showcase" className="hover:text-[#9cd9dc] transition-colors">
+              Interactive Scene
+            </a>
+            <a href="#workflow" className="hover:text-[#9cd9dc] transition-colors">
               How It Works
             </a>
-            <a href="#architecture" className="hover:text-slate-900 transition-colors">
+            <a href="#architecture" className="hover:text-[#9cd9dc] transition-colors">
               Architecture
             </a>
           </nav>
 
           <div className="flex items-center gap-3 shrink-0">
-            <UiverseButton size="sm" onClick={() => onNavigateAuth('login')}>
+            <UiverseButton size="sm" onDark onClick={() => onNavigateAuth('login')}>
               Sign in
             </UiverseButton>
-            <UiverseButton size="sm" variant="primary" onClick={() => onNavigateAuth('signup')}>
+            <UiverseButton size="sm" variant="primary" onDark onClick={() => onNavigateAuth('signup')}>
               Sign up
             </UiverseButton>
           </div>
@@ -138,19 +146,26 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
 
       <main id="top" className="flex-1">
         {/* Hero */}
-        <section className="bg-slate-900 text-slate-100 border-b border-slate-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <section className="relative bg-gradient-to-b from-[#050c11] via-[#07131b] to-[#050c11] border-b border-[#d8dcd5]/20 overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full bg-[#9cd9dc]/10 blur-3xl"
+          />
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/80 border border-blue-800/80 text-blue-300 text-xs font-medium">
-                <ShieldCheck className="w-3.5 h-3.5 text-blue-400 shrink-0" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0a1a22] border border-[#9cd9dc]/35 text-[#9cd9dc] text-xs font-mono uppercase tracking-wider">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#9cd9dc] shrink-0" aria-hidden="true" />
                 <span>Server-Enforced Confidentiality · Guarantees G1–G5</span>
               </div>
 
-              <h1 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.12] [text-wrap:balance]">
-                Share confidential documents without giving up control.
+              <h1 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#f6f1ea] leading-[1.12] [text-wrap:balance]">
+                Share confidential documents{' '}
+                <span className="italic font-serif font-normal text-[#9cd9dc]">
+                  without giving up control.
+                </span>
               </h1>
 
-              <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+              <p className="mt-5 text-base sm:text-lg text-[#cbd5db] leading-relaxed max-w-2xl">
                 TrustVault keeps every uploaded file private until explicitly shared. Permissions are verified on every request, revocations take effect immediately across every link, and every security event is recorded in a hash-chained append-only ledger.
               </p>
 
@@ -176,17 +191,17 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
                 </UiverseButton>
               </div>
 
-              <ul className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-8 border-t border-slate-800 text-sm text-slate-300">
+              <ul className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-8 border-t border-[#d8dcd5]/20 text-sm text-[#dbe4e8]">
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+                  <CheckCircle2 className="w-4 h-4 text-[#9cd9dc] shrink-0" aria-hidden="true" />
                   <span>Private by default</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+                  <CheckCircle2 className="w-4 h-4 text-[#9cd9dc] shrink-0" aria-hidden="true" />
                   <span>Instant link revocation</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+                  <CheckCircle2 className="w-4 h-4 text-[#9cd9dc] shrink-0" aria-hidden="true" />
                   <span>Verified audit chain</span>
                 </li>
               </ul>
@@ -194,13 +209,13 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
 
             {/* Server Request Enforcement Overview Card */}
             <div className="lg:col-span-5">
-              <div className="rounded-lg border border-slate-800 bg-slate-950/80 p-6 sm:p-7 shadow-xl">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+              <div className="rounded-lg border border-[#9cd9dc]/30 bg-[#0a171e] p-6 sm:p-7 shadow-2xl">
+                <div className="flex items-center justify-between border-b border-[#d8dcd5]/20 pb-4">
                   <div className="flex items-center gap-2">
-                    <Lock className="w-4 h-4 text-blue-400" aria-hidden="true" />
-                    <span className="text-sm font-semibold text-white">Request Enforcement Pipeline</span>
+                    <Lock className="w-4 h-4 text-[#9cd9dc]" aria-hidden="true" />
+                    <span className="text-sm font-semibold text-[#f4efe8]">Request Enforcement Pipeline</span>
                   </div>
-                  <span className="font-mono text-xs px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800/80">
+                  <span className="font-mono text-xs px-2 py-0.5 rounded bg-[#0f2933] text-[#9cd9dc] border border-[#9cd9dc]/40">
                     FAIL-CLOSED
                   </span>
                 </div>
@@ -208,23 +223,23 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
                 <div className="mt-5 space-y-4">
                   {PIPELINE_CHECKS.map((item) => (
                     <div key={item.step} className="flex items-start gap-3">
-                      <span className="font-mono text-xs font-semibold text-blue-400 bg-blue-950/70 border border-blue-900/80 px-2 py-1 rounded shrink-0">
+                      <span className="font-mono text-xs font-semibold text-[#9cd9dc] bg-[#0f2933] border border-[#9cd9dc]/30 px-2 py-1 rounded shrink-0">
                         {item.step}
                       </span>
                       <div>
-                        <p className="text-sm font-medium text-slate-100">{item.label}</p>
-                        <p className="text-xs text-slate-400 mt-0.5">{item.detail}</p>
+                        <p className="text-sm font-medium text-[#f4efe8]">{item.label}</p>
+                        <p className="text-xs text-[#b7c5ca] mt-0.5">{item.detail}</p>
                       </div>
                     </div>
                   ))}
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                <div className="mt-6 pt-4 border-t border-[#d8dcd5]/20 flex items-center justify-between text-xs text-[#c3d0d4]">
                   <span>Ready to protect your documents?</span>
                   <button
                     type="button"
                     onClick={() => onNavigateAuth('signup')}
-                    className="inline-flex items-center gap-1 font-medium text-blue-400 hover:text-blue-300 cursor-pointer"
+                    className="inline-flex items-center gap-1 font-medium text-[#9cd9dc] hover:text-white transition-colors cursor-pointer"
                   >
                     <span>Get started</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -235,17 +250,40 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
           </div>
         </section>
 
+        {/* ThreeUI SectionVantaRiftGameplay Interactive Showcase */}
+        <section id="interactive-showcase" className="py-12 sm:py-16 bg-[#050c11] border-b border-[#d8dcd5]/20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+              <div>
+                <p className="text-xs font-mono uppercase tracking-widest text-[#9cd9dc]">
+                  Vanta Rift · Interactive System Tabs
+                </p>
+                <h2 className="mt-1.5 text-2xl sm:text-3xl font-semibold tracking-tight text-[#f6f1ea]">
+                  Explore, command, and verify in real time
+                </h2>
+              </div>
+              <p className="text-xs font-mono uppercase tracking-wider text-[#b7c5ca]">
+                Keyboard navigable · ArrowLeft / ArrowRight / Home / End
+              </p>
+            </div>
+
+            <div className="shader-frame w-full h-[860px] sm:h-[820px] lg:h-[740px] rounded-lg overflow-hidden border border-[#9cd9dc]/25 bg-[#050c11] shadow-2xl">
+              <SectionVantaRiftGameplay />
+            </div>
+          </div>
+        </section>
+
         {/* Core Security Guarantees */}
-        <section id="guarantees" className="py-16 sm:py-20 bg-white border-b border-slate-200">
+        <section id="guarantees" className="py-16 sm:py-20 bg-[#071118] border-b border-[#d8dcd5]/20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <p className="text-xs font-mono uppercase tracking-wider text-blue-700 font-semibold">
+              <p className="text-xs font-mono uppercase tracking-wider text-[#9cd9dc] font-semibold">
                 Security Guarantees
               </p>
-              <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">
+              <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-[#f6f1ea]">
                 Enforced on the server, verified on every request
               </h2>
-              <p className="mt-3 text-slate-600 leading-relaxed">
+              <p className="mt-3 text-[#c7d3d8] leading-relaxed">
                 Authorization and audit controls live in the backend policy engine—never hidden behind UI-only checks.
               </p>
             </div>
@@ -256,41 +294,41 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
                 return (
                   <article
                     key={item.code}
-                    className="border border-slate-200 rounded-lg p-6 bg-slate-50/60 hover:bg-white hover:border-slate-300 transition-colors"
+                    className="border border-[#9cd9dc]/25 rounded-lg p-6 bg-[#0b1922] hover:border-[#9cd9dc]/55 transition-colors"
                   >
                     <div className="flex items-center justify-between mb-4">
-                      <span className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-blue-50 border border-blue-100 text-blue-700">
+                      <span className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-[#0f2933] border border-[#9cd9dc]/30 text-[#9cd9dc]">
                         <Icon className="w-4 h-4" aria-hidden="true" />
                       </span>
-                      <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-200/70 text-slate-700">
+                      <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-[#102631] text-[#9cd9dc] border border-[#9cd9dc]/25">
                         {item.code}
                       </span>
                     </div>
-                    <h3 className="text-base font-semibold text-slate-900">{item.title}</h3>
-                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">{item.description}</p>
+                    <h3 className="text-base font-semibold text-[#f4efe8]">{item.title}</h3>
+                    <p className="mt-2 text-sm text-[#c7d3d8] leading-relaxed">{item.description}</p>
                   </article>
                 );
               })}
 
-              <article className="border border-slate-900 rounded-lg p-6 bg-slate-900 text-slate-100 flex flex-col justify-between">
+              <article className="border border-[#9cd9dc]/45 rounded-lg p-6 bg-[#0e222d] text-[#f4efe8] flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-blue-950 border border-blue-800 text-blue-400">
+                    <span className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-[#08151d] border border-[#9cd9dc]/40 text-[#9cd9dc]">
                       <ShieldAlert className="w-4 h-4" aria-hidden="true" />
                     </span>
-                    <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                    <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-[#08151d] text-[#9cd9dc] border border-[#9cd9dc]/30">
                       FAIL-CLOSED
                     </span>
                   </div>
                   <h3 className="text-base font-semibold text-white">No existence oracles</h3>
-                  <p className="mt-2 text-sm text-slate-300 leading-relaxed">
+                  <p className="mt-2 text-sm text-[#d2dde1] leading-relaxed">
                     Unshared and nonexistent document IDs return identical 403 responses so unauthorized callers cannot probe whether a file exists.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => onNavigateAuth('signup')}
-                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-blue-400 hover:text-blue-300 cursor-pointer"
+                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#9cd9dc] hover:text-white transition-colors cursor-pointer"
                 >
                   <span>Open your private vault</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -301,13 +339,13 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
         </section>
 
         {/* How it works */}
-        <section id="workflow" className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
+        <section id="workflow" className="py-16 sm:py-20 bg-[#050c11] border-b border-[#d8dcd5]/20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <p className="text-xs font-mono uppercase tracking-wider text-blue-700 font-semibold">
+              <p className="text-xs font-mono uppercase tracking-wider text-[#9cd9dc] font-semibold">
                 Workflow
               </p>
-              <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">
+              <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-[#f6f1ea]">
                 From upload to verified audit proof in three steps
               </h2>
             </div>
@@ -316,15 +354,18 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
               {WORKFLOW_STEPS.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.step} className="bg-white border border-slate-200 rounded-lg p-6">
+                  <div
+                    key={item.step}
+                    className="bg-[#0b1922] border border-[#9cd9dc]/25 rounded-lg p-6"
+                  >
                     <div className="flex items-center justify-between mb-4">
-                      <span className="font-mono text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded">
+                      <span className="font-mono text-xs font-semibold text-[#9cd9dc] bg-[#0f2933] border border-[#9cd9dc]/30 px-2.5 py-1 rounded">
                         STEP {item.step}
                       </span>
-                      <Icon className="w-5 h-5 text-slate-400" aria-hidden="true" />
+                      <Icon className="w-5 h-5 text-[#9cd9dc]/75" aria-hidden="true" />
                     </div>
-                    <h3 className="text-base font-semibold text-slate-900">{item.title}</h3>
-                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">{item.description}</p>
+                    <h3 className="text-base font-semibold text-[#f4efe8]">{item.title}</h3>
+                    <p className="mt-2 text-sm text-[#c7d3d8] leading-relaxed">{item.description}</p>
                   </div>
                 );
               })}
@@ -333,37 +374,37 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
         </section>
 
         {/* Architecture & Call to Action */}
-        <section id="architecture" className="py-16 sm:py-20 bg-white">
+        <section id="architecture" className="py-16 sm:py-20 bg-[#071118]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-5">
-                <p className="text-xs font-mono uppercase tracking-wider text-blue-700 font-semibold">
+                <p className="text-xs font-mono uppercase tracking-wider text-[#9cd9dc] font-semibold">
                   Architecture
                 </p>
-                <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">
+                <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-[#f6f1ea]">
                   Built for provable access control
                 </h2>
-                <p className="mt-3 text-slate-600 leading-relaxed">
+                <p className="mt-3 text-[#c7d3d8] leading-relaxed">
                   Every layer—from credential hashing and CSRF validation to SQLite write triggers and sandboxed previews—is engineered to fail closed and preserve evidence.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-4">
-                  <UiverseButton variant="primary" onClick={() => onNavigateAuth('signup')}>
+                  <UiverseButton variant="primary" onDark onClick={() => onNavigateAuth('signup')}>
                     Sign up
                   </UiverseButton>
-                  <UiverseButton onClick={() => onNavigateAuth('login')}>
+                  <UiverseButton onDark onClick={() => onNavigateAuth('login')}>
                     Sign in
                   </UiverseButton>
                 </div>
               </div>
 
-              <div className="lg:col-span-7 border border-slate-200 rounded-lg divide-y divide-slate-200 bg-slate-50/70">
+              <div className="lg:col-span-7 border border-[#9cd9dc]/25 rounded-lg divide-y divide-[#d8dcd5]/15 bg-[#0b1922]">
                 {ARCHITECTURE_SPECS.map((spec) => (
                   <div
                     key={spec.label}
                     className="px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5"
                   >
-                    <span className="text-sm font-medium text-slate-700">{spec.label}</span>
-                    <span className="font-mono text-xs sm:text-sm text-slate-900">{spec.value}</span>
+                    <span className="text-sm font-medium text-[#d2dde1]">{spec.label}</span>
+                    <span className="font-mono text-xs sm:text-sm text-[#9cd9dc]">{spec.value}</span>
                   </div>
                 ))}
               </div>
@@ -372,27 +413,27 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
         </section>
       </main>
 
-      <footer className="bg-slate-900 text-slate-400 border-t border-slate-800">
+      <footer className="bg-[#050c11] text-[#b7c5ca] border-t border-[#d8dcd5]/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
-          <div className="flex items-center gap-2 text-slate-200">
-            <ShieldCheck className="w-4 h-4 text-blue-400 shrink-0" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-[#f4efe8]">
+            <ShieldCheck className="w-4 h-4 text-[#9cd9dc] shrink-0" aria-hidden="true" />
             <span className="font-semibold" style={{ fontFamily: 'var(--font-display)' }}>
               TrustVault
             </span>
-            <span className="text-slate-500">· Server-enforced document vault</span>
+            <span className="text-[#9bb0b6]">· Server-enforced document vault</span>
           </div>
           <div className="flex items-center gap-5">
             <button
               type="button"
               onClick={() => onNavigateAuth('login')}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="text-[#d2dde1] hover:text-[#9cd9dc] transition-colors cursor-pointer"
             >
               Sign in
             </button>
             <button
               type="button"
               onClick={() => onNavigateAuth('signup')}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="text-[#d2dde1] hover:text-[#9cd9dc] transition-colors cursor-pointer"
             >
               Sign up
             </button>
