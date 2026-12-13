@@ -269,7 +269,7 @@ export function AuthCard({
             </div>
           )}
 
-          <UiverseButton type="submit" fullWidth disabled={submitting}>
+          <UiverseButton type="submit" variant="primary" fullWidth disabled={submitting}>
             {submitting
               ? mode === 'login'
                 ? 'Signing in…'

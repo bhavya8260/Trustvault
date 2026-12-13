@@ -6,12 +6,14 @@ import React from 'react';
 
 export interface UiverseButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   size?: 'md' | 'sm';
+  variant?: 'secondary' | 'primary' | 'danger';
   onDark?: boolean;
   fullWidth?: boolean;
 }
 
 export function UiverseButton({
   size = 'md',
+  variant = 'secondary',
   onDark = false,
   fullWidth = false,
   className = '',
@@ -21,6 +23,8 @@ export function UiverseButton({
 }: UiverseButtonProps) {
   const classes = [
     'tv-uiverse-btn',
+    variant === 'primary' ? 'tv-uiverse-btn--primary' : '',
+    variant === 'danger' ? 'tv-uiverse-btn--danger' : '',
     size === 'sm' ? 'tv-uiverse-btn--sm' : '',
     onDark ? 'tv-uiverse-btn--on-dark' : '',
     fullWidth ? 'w-full' : '',

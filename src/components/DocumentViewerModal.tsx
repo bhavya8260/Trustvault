@@ -182,7 +182,7 @@ export function DocumentViewerModal({
 
           <div className="flex items-center gap-2 shrink-0">
             {detail && detail.canDownload && (
-              <UiverseButton size="sm" onClick={handleDownload} disabled={downloading}>
+              <UiverseButton size="sm" variant="primary" onClick={handleDownload} disabled={downloading}>
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
                 {downloading ? 'Downloading…' : 'Download'}
               </UiverseButton>
@@ -263,7 +263,7 @@ export function DocumentViewerModal({
                     Binary file ({detail.document.mime_type}) cannot be rendered as inline text.
                   </p>
                   {detail.canDownload ? (
-                    <UiverseButton className="mt-5" onClick={handleDownload}>
+                    <UiverseButton variant="primary" className="mt-5" onClick={handleDownload}>
                       <Download className="w-4 h-4" aria-hidden="true" />
                       Download file
                     </UiverseButton>

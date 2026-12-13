@@ -149,7 +149,7 @@ export function AuditTrailView({
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
             Refresh
           </UiverseButton>
-          <UiverseButton size="sm" onClick={runVerification} disabled={verifying}>
+          <UiverseButton size="sm" variant="primary" onClick={runVerification} disabled={verifying}>
             <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
             {verifying ? 'Verifying Chain…' : 'Verify Hash Chain'}
           </UiverseButton>

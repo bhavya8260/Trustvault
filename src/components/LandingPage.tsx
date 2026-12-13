@@ -129,7 +129,7 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
             <UiverseButton size="sm" onClick={() => onNavigateAuth('login')}>
               Sign in
             </UiverseButton>
-            <UiverseButton size="sm" onClick={() => onNavigateAuth('signup')}>
+            <UiverseButton size="sm" variant="primary" onClick={() => onNavigateAuth('signup')}>
               Sign up
             </UiverseButton>
           </div>
@@ -155,7 +155,7 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <UiverseButton onDark onClick={() => onNavigateAuth('signup')}>
+                <UiverseButton variant="primary" onDark onClick={() => onNavigateAuth('signup')}>
                   <svg
                     viewBox="0 0 24 24"
                     width="18"
@@ -347,7 +347,7 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
                   Every layer—from credential hashing and CSRF validation to SQLite write triggers and sandboxed previews—is engineered to fail closed and preserve evidence.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-4">
-                  <UiverseButton onClick={() => onNavigateAuth('signup')}>
+                  <UiverseButton variant="primary" onClick={() => onNavigateAuth('signup')}>
                     Sign up
                   </UiverseButton>
                   <UiverseButton onClick={() => onNavigateAuth('login')}>

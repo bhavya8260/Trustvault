@@ -400,7 +400,7 @@ export default function App() {
             </div>
           </div>
 
-          <UiverseButton size="sm" onClick={() => setUploadOpen(true)} className="shrink-0">
+          <UiverseButton size="sm" variant="primary" onClick={() => setUploadOpen(true)} className="shrink-0">
             <Upload className="w-3.5 h-3.5" aria-hidden="true" />
             Upload Document
           </UiverseButton>
@@ -486,7 +486,7 @@ export default function App() {
                       : 'Try clearing your search filter to see all documents you own.'}
                   </p>
                   {ownedDocs.length === 0 && (
-                    <UiverseButton className="mt-5" onClick={() => setUploadOpen(true)}>
+                    <UiverseButton variant="primary" className="mt-5" onClick={() => setUploadOpen(true)}>
                       <Upload className="w-4 h-4" aria-hidden="true" />
                       Upload First Document
                     </UiverseButton>
@@ -534,6 +534,7 @@ export default function App() {
                           </UiverseButton>
                           <UiverseButton
                             size="sm"
+                            variant="primary"
                             onClick={() => setSharingDoc(doc)}
                             aria-label={`Share "${doc.title}"`}
                           >
@@ -549,9 +550,9 @@ export default function App() {
                           </UiverseButton>
                           <UiverseButton
                             size="sm"
+                            variant="danger"
                             onClick={() => setConfirmDeleteDoc(doc)}
                             aria-label={`Delete "${doc.title}"`}
-                            className="!text-red-700"
                           >
                             <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                           </UiverseButton>
@@ -617,6 +618,7 @@ export default function App() {
                                 </UiverseButton>
                                 <UiverseButton
                                   size="sm"
+                                  variant="primary"
                                   onClick={() => setSharingDoc(doc)}
                                   aria-label={`Share "${doc.title}"`}
                                 >
@@ -632,9 +634,9 @@ export default function App() {
                                 </UiverseButton>
                                 <UiverseButton
                                   size="sm"
+                                  variant="danger"
                                   onClick={() => setConfirmDeleteDoc(doc)}
                                   aria-label={`Delete "${doc.title}"`}
-                                  className="!text-red-700"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                                 </UiverseButton>
@@ -885,9 +887,9 @@ export default function App() {
               </UiverseButton>
               <UiverseButton
                 size="sm"
+                variant="danger"
                 disabled={deleting}
                 onClick={handleConfirmDelete}
-                className="!text-red-700"
               >
                 {deleting ? 'Deleting…' : 'Delete Permanently'}
               </UiverseButton>

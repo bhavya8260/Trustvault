@@ -193,7 +193,7 @@ export function UploadModal({ open, onClose, onUploaded }: UploadModalProps) {
             <UiverseButton size="sm" onClick={onClose} disabled={uploading}>
               Cancel
             </UiverseButton>
-            <UiverseButton type="submit" size="sm" disabled={uploading || !file}>
+            <UiverseButton type="submit" size="sm" variant="primary" disabled={uploading || !file}>
               {uploading ? 'Uploading…' : 'Upload to Vault'}
             </UiverseButton>
           </div>

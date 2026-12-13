@@ -202,7 +202,7 @@ export function ShareModal({ document: doc, onClose, onSharesChanged }: ShareMod
                   <option value="download">View &amp; Download</option>
                 </select>
               </div>
-              <UiverseButton type="submit" size="sm" disabled={submitting} className="shrink-0">
+              <UiverseButton type="submit" size="sm" variant="primary" disabled={submitting} className="shrink-0">
                 <UserPlus className="w-4 h-4" aria-hidden="true" />
                 {submitting ? 'Granting…' : 'Grant Access'}
               </UiverseButton>
@@ -302,10 +302,10 @@ export function ShareModal({ document: doc, onClose, onSharesChanged }: ShareMod
                       </select>
                       <UiverseButton
                         size="sm"
+                        variant="danger"
                         disabled={busyUserId === share.recipient_user_id}
                         onClick={() => handleRevoke(share.recipient_user_id)}
                         aria-label={`Revoke access for ${share.recipient_email}`}
-                        className="!text-red-700"
                       >
                         Revoke
                       </UiverseButton>
