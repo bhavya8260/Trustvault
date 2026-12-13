@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   ArrowRight,
   CheckCircle2,
@@ -12,12 +12,9 @@ import {
   UploadCloud,
   UserCheck,
 } from 'lucide-react';
-import type { AuthUser } from '../types';
-import { AuthCard } from './AuthScreen';
 
 interface LandingPageProps {
-  onAuthenticated: (user: AuthUser) => void;
-  pendingDocId: string | null;
+  onNavigateAuth: (mode: 'login' | 'signup') => void;
 }
 
 const GUARANTEES = [
@@ -89,19 +86,14 @@ const ARCHITECTURE_SPECS = [
   { label: 'Preview containment', value: "Content-Security-Policy: default-src 'none'; sandbox" },
 ];
 
-export function LandingPage({ onAuthenticated, pendingDocId }: LandingPageProps) {
-  const [authMode, setAuthMode] = useState<'login' | 'signup'>('login');
-  const [focusSignal, setFocusSignal] = useState(0);
+const PIPELINE_CHECKS = [
+  { step: '01', label: 'Session token lookup', detail: 'SHA-256 cookie / Bearer verified in SQLite' },
+  { step: '02', label: 'Authorization engine', detail: 'Owner or active non-revoked share evaluated' },
+  { step: '03', label: 'Permission enforcement', detail: 'view-only blocks /download with 403 Forbidden' },
+  { step: '04', label: 'Hash-chained audit log', detail: 'Appended atomically with prev_hash link' },
+];
 
-  function jumpToAuth(mode: 'login' | 'signup') {
-    setAuthMode(mode);
-    setFocusSignal((n) => n + 1);
-    const panel = document.getElementById('auth-panel');
-    if (panel) {
-      panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  }
-
+export function LandingPage({ onNavigateAuth }: LandingPageProps) {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       {/* Top navigation */}
@@ -135,26 +127,26 @@ export function LandingPage({ onAuthenticated, pendingDocId }: LandingPageProps)
           <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
-              onClick={() => jumpToAuth('login')}
+              onClick={() => onNavigateAuth('login')}
               className="h-9 px-3.5 text-sm font-medium text-slate-700 hover:text-slate-900 border border-slate-300 bg-white hover:bg-slate-50 rounded-md transition-colors whitespace-nowrap cursor-pointer"
             >
               Sign in
             </button>
             <button
               type="button"
-              onClick={() => jumpToAuth('signup')}
+              onClick={() => onNavigateAuth('signup')}
               className="h-9 px-4 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors whitespace-nowrap cursor-pointer"
             >
-              Register
+              Sign up
             </button>
           </div>
         </div>
       </header>
 
       <main id="top" className="flex-1">
-        {/* Hero + Embedded Auth Card */}
+        {/* Hero */}
         <section className="bg-slate-900 text-slate-100 border-b border-slate-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/80 border border-blue-800/80 text-blue-300 text-xs font-medium">
                 <ShieldCheck className="w-3.5 h-3.5 text-blue-400 shrink-0" aria-hidden="true" />
@@ -172,7 +164,7 @@ export function LandingPage({ onAuthenticated, pendingDocId }: LandingPageProps)
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => jumpToAuth('signup')}
+                  onClick={() => onNavigateAuth('signup')}
                   className="inline-flex items-center gap-2 h-11 px-5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-md transition-colors cursor-pointer"
                 >
                   <span>Create free account</span>
@@ -180,7 +172,7 @@ export function LandingPage({ onAuthenticated, pendingDocId }: LandingPageProps)
                 </button>
                 <button
                   type="button"
-                  onClick={() => jumpToAuth('login')}
+                  onClick={() => onNavigateAuth('login')}
                   className="inline-flex items-center gap-2 h-11 px-5 text-sm font-medium text-slate-100 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-md transition-colors cursor-pointer"
                 >
                   <span>Sign in to vault</span>
@@ -203,14 +195,45 @@ export function LandingPage({ onAuthenticated, pendingDocId }: LandingPageProps)
               </ul>
             </div>
 
-            <div id="auth-panel" className="lg:col-span-5 flex justify-center lg:justify-end">
-              <AuthCard
-                onAuthenticated={onAuthenticated}
-                pendingDocId={pendingDocId}
-                mode={authMode}
-                onModeChange={setAuthMode}
-                focusSignal={focusSignal}
-              />
+            {/* Server Request Enforcement Overview Card */}
+            <div className="lg:col-span-5">
+              <div className="rounded-lg border border-slate-800 bg-slate-950/80 p-6 sm:p-7 shadow-xl">
+                <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+                  <div className="flex items-center gap-2">
+                    <Lock className="w-4 h-4 text-blue-400" aria-hidden="true" />
+                    <span className="text-sm font-semibold text-white">Request Enforcement Pipeline</span>
+                  </div>
+                  <span className="font-mono text-xs px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800/80">
+                    FAIL-CLOSED
+                  </span>
+                </div>
+
+                <div className="mt-5 space-y-4">
+                  {PIPELINE_CHECKS.map((item) => (
+                    <div key={item.step} className="flex items-start gap-3">
+                      <span className="font-mono text-xs font-semibold text-blue-400 bg-blue-950/70 border border-blue-900/80 px-2 py-1 rounded shrink-0">
+                        {item.step}
+                      </span>
+                      <div>
+                        <p className="text-sm font-medium text-slate-100">{item.label}</p>
+                        <p className="text-xs text-slate-400 mt-0.5">{item.detail}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                  <span>Ready to protect your documents?</span>
+                  <button
+                    type="button"
+                    onClick={() => onNavigateAuth('signup')}
+                    className="inline-flex items-center gap-1 font-medium text-blue-400 hover:text-blue-300 cursor-pointer"
+                  >
+                    <span>Get started</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -269,7 +292,7 @@ export function LandingPage({ onAuthenticated, pendingDocId }: LandingPageProps)
                 </div>
                 <button
                   type="button"
-                  onClick={() => jumpToAuth('signup')}
+                  onClick={() => onNavigateAuth('signup')}
                   className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-blue-400 hover:text-blue-300 cursor-pointer"
                 >
                   <span>Open your private vault</span>
@@ -329,14 +352,14 @@ export function LandingPage({ onAuthenticated, pendingDocId }: LandingPageProps)
                 <div className="mt-6 flex flex-wrap gap-3">
                   <button
                     type="button"
-                    onClick={() => jumpToAuth('signup')}
+                    onClick={() => onNavigateAuth('signup')}
                     className="h-10 px-4 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors cursor-pointer"
                   >
-                    Register now
+                    Sign up
                   </button>
                   <button
                     type="button"
-                    onClick={() => jumpToAuth('login')}
+                    onClick={() => onNavigateAuth('login')}
                     className="h-10 px-4 text-sm font-medium text-slate-700 border border-slate-300 bg-white hover:bg-slate-50 rounded-md transition-colors cursor-pointer"
                   >
                     Sign in
@@ -372,17 +395,17 @@ export function LandingPage({ onAuthenticated, pendingDocId }: LandingPageProps)
           <div className="flex items-center gap-5">
             <button
               type="button"
-              onClick={() => jumpToAuth('login')}
+              onClick={() => onNavigateAuth('login')}
               className="hover:text-white transition-colors cursor-pointer"
             >
               Sign in
             </button>
             <button
               type="button"
-              onClick={() => jumpToAuth('signup')}
+              onClick={() => onNavigateAuth('signup')}
               className="hover:text-white transition-colors cursor-pointer"
             >
-              Register
+              Sign up
             </button>
           </div>
         </div>

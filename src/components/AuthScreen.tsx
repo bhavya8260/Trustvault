@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Lock, ShieldCheck, KeyRound, FileCheck2 } from 'lucide-react';
+import { ArrowLeft, Lock, ShieldCheck, KeyRound, FileCheck2 } from 'lucide-react';
 import { ApiError, fetchAuthStatus, login, signup } from '../lib/api';
 import type { AuthStatus, AuthUser } from '../types';
 
@@ -290,19 +290,40 @@ export function AuthCard({
 interface AuthScreenProps {
   onAuthenticated: (user: AuthUser) => void;
   pendingDocId: string | null;
+  mode?: 'login' | 'signup';
+  onModeChange?: (mode: 'login' | 'signup') => void;
+  onBackToHome?: () => void;
 }
 
-export function AuthScreen({ onAuthenticated, pendingDocId }: AuthScreenProps) {
+export function AuthScreen({
+  onAuthenticated,
+  pendingDocId,
+  mode = 'login',
+  onModeChange,
+  onBackToHome,
+}: AuthScreenProps) {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col lg:flex-row">
       {/* Left architectural security manifesto column */}
       <aside className="lg:w-[46%] bg-slate-900 text-slate-100 px-8 py-12 lg:px-14 lg:py-16 flex flex-col justify-between">
         <div>
-          <div className="flex items-center gap-2.5 text-white">
-            <ShieldCheck className="w-6 h-6 text-blue-400 shrink-0" aria-hidden="true" />
-            <span className="font-semibold text-xl tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>
-              TrustVault
-            </span>
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2.5 text-white">
+              <ShieldCheck className="w-6 h-6 text-blue-400 shrink-0" aria-hidden="true" />
+              <span className="font-semibold text-xl tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>
+                TrustVault
+              </span>
+            </div>
+            {onBackToHome && (
+              <button
+                type="button"
+                onClick={onBackToHome}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Back to home</span>
+              </button>
+            )}
           </div>
 
           <div className="mt-14 max-w-md">
@@ -353,8 +374,26 @@ export function AuthScreen({ onAuthenticated, pendingDocId }: AuthScreenProps) {
       </aside>
 
       {/* Right authentication workspace */}
-      <main className="flex-1 flex items-center justify-center px-6 py-12 lg:px-16">
-        <AuthCard onAuthenticated={onAuthenticated} pendingDocId={pendingDocId} />
+      <main className="flex-1 flex flex-col items-center justify-center px-6 py-12 lg:px-16">
+        {onBackToHome && (
+          <div className="w-full max-w-md mb-4">
+            <button
+              type="button"
+              onClick={onBackToHome}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              <span>Back to TrustVault home</span>
+            </button>
+          </div>
+        )}
+        <AuthCard
+          onAuthenticated={onAuthenticated}
+          pendingDocId={pendingDocId}
+          mode={mode}
+          onModeChange={onModeChange}
+          focusSignal={1}
+        />
       </main>
     </div>
   );

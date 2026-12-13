@@ -27,20 +27,32 @@ import {
 } from './lib/api';
 import type { AuthUser, OwnedDocument, SharedDocument, WorkspaceTab } from './types';
 import { LandingPage } from './components/LandingPage';
+import { AuthScreen } from './components/AuthScreen';
 import { UploadModal } from './components/UploadModal';
 import { ShareModal } from './components/ShareModal';
 import { DocumentViewerModal } from './components/DocumentViewerModal';
 import { AuditTrailView } from './components/AuditTrailView';
 import { SecurityOverviewView } from './components/SecurityOverviewView';
 
+type UnauthedRoute = 'landing' | 'login' | 'signup';
+
 function extractDirectDocId(): string | null {
   const match = window.location.pathname.match(/^\/doc\/([^/]+)\/?$/);
   return match ? decodeURIComponent(match[1]) : null;
 }
 
+function resolveUnauthedRoute(): UnauthedRoute {
+  const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (pathname === '/login') return 'login';
+  if (pathname === '/signup' || pathname === '/register') return 'signup';
+  if (pathname.startsWith('/doc/')) return 'login';
+  return 'landing';
+}
+
 export default function App() {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
+  const [unauthedRoute, setUnauthedRoute] = useState<UnauthedRoute>(() => resolveUnauthedRoute());
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('owned');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
@@ -97,6 +109,14 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    function handlePopState() {
+      setUnauthedRoute(resolveUnauthedRoute());
+    }
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
     if (user) {
       loadDocuments();
       if (pendingDocId) {
@@ -141,9 +161,19 @@ export default function App() {
     setSharingDoc(null);
     setConfirmDeleteDoc(null);
     setActionBanner(null);
-    if (window.location.pathname.startsWith('/doc/')) {
+    setUnauthedRoute('landing');
+    if (window.location.pathname !== '/') {
       window.history.replaceState({}, '', '/');
     }
+  }
+
+  function navigateUnauthed(next: UnauthedRoute) {
+    setUnauthedRoute(next);
+    const targetPath = next === 'landing' ? '/' : `/${next}`;
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({}, '', targetPath);
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
   async function handleDownload(docId: string, filename: string) {
@@ -195,12 +225,23 @@ export default function App() {
   }
 
   if (!user) {
+    if (unauthedRoute === 'landing') {
+      return <LandingPage onNavigateAuth={(mode) => navigateUnauthed(mode)} />;
+    }
+
     return (
-      <LandingPage
+      <AuthScreen
         pendingDocId={pendingDocId}
+        mode={unauthedRoute}
+        onModeChange={(nextMode) => navigateUnauthed(nextMode)}
+        onBackToHome={() => navigateUnauthed('landing')}
         onAuthenticated={(authenticatedUser) => {
           setUser(authenticatedUser);
           setActiveTab('owned');
+          const p = window.location.pathname.replace(/\/+$/, '');
+          if (p === '/login' || p === '/signup' || p === '/register') {
+            window.history.replaceState({}, '', '/');
+          }
         }}
       />
     );
