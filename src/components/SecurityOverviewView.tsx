@@ -67,8 +67,8 @@ export function SecurityOverviewView({ user, ownedCount, sharedCount }: Security
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Security Controls</h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <h1 className="text-2xl font-semibold tracking-tight text-[#f6f1ea]">Security Controls</h1>
+          <p className="text-sm text-[#c7d3d8] mt-1">
             Live server-enforced guarantees protecting documents and audit records in this workspace.
           </p>
         </div>
@@ -80,26 +80,26 @@ export function SecurityOverviewView({ user, ownedCount, sharedCount }: Security
 
       {/* Real Workspace Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white border border-slate-200 p-5">
-          <p className="text-xs font-medium text-slate-500">Signed-in Principal</p>
-          <p className="text-base font-semibold text-slate-900 mt-1 truncate">{user.email}</p>
-          <p className="text-xs text-slate-600 mt-1">
+        <div className="bg-[#0b1922] border border-[#9cd9dc]/25 rounded-lg p-5">
+          <p className="text-xs font-medium text-[#9bb0b6]">Signed-in Principal</p>
+          <p className="text-base font-semibold text-[#f4efe8] mt-1 truncate">{user.email}</p>
+          <p className="text-xs text-[#c7d3d8] mt-1">
             Role: {user.role === 'admin' ? 'Workspace Administrator' : 'Standard User'}
           </p>
         </div>
 
-        <div className="bg-white border border-slate-200 p-5">
-          <p className="text-xs font-medium text-slate-500">Vault Scope</p>
-          <p className="text-2xl font-semibold text-slate-900 font-mono tabular-nums mt-1">
-            {ownedCount} <span className="text-sm font-sans font-normal text-slate-500">owned</span> · {sharedCount}{' '}
-            <span className="text-sm font-sans font-normal text-slate-500">shared</span>
+        <div className="bg-[#0b1922] border border-[#9cd9dc]/25 rounded-lg p-5">
+          <p className="text-xs font-medium text-[#9bb0b6]">Vault Scope</p>
+          <p className="text-2xl font-semibold text-[#f4efe8] font-mono tabular-nums mt-1">
+            {ownedCount} <span className="text-sm font-sans font-normal text-[#9bb0b6]">owned</span> · {sharedCount}{' '}
+            <span className="text-sm font-sans font-normal text-[#9bb0b6]">shared</span>
           </p>
-          <p className="text-xs text-slate-600 mt-1">Isolated per authenticated session</p>
+          <p className="text-xs text-[#c7d3d8] mt-1">Isolated per authenticated session</p>
         </div>
 
-        <div className="bg-white border border-slate-200 p-5">
-          <p className="text-xs font-medium text-slate-500">Audit Chain Status</p>
-          <p className="text-base font-semibold mt-1 flex items-center gap-1.5 text-emerald-800">
+        <div className="bg-[#0b1922] border border-[#9cd9dc]/25 rounded-lg p-5">
+          <p className="text-xs font-medium text-[#9bb0b6]">Audit Chain Status</p>
+          <p className="text-base font-semibold mt-1 flex items-center gap-1.5 text-emerald-300">
             <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
             {verification
               ? verification.valid
@@ -107,22 +107,22 @@ export function SecurityOverviewView({ user, ownedCount, sharedCount }: Security
                 : `Tampering at #${verification.brokenAtSeq}`
               : 'Checking…'}
           </p>
-          <p className="text-xs font-mono text-slate-500 mt-1 truncate">
+          <p className="text-xs font-mono text-[#9cd9dc] mt-1 truncate">
             {verification ? `HEAD ${verification.headHash.slice(0, 20)}…` : 'SHA-256 linked'}
           </p>
         </div>
       </div>
 
       {/* Guarantee Architecture Matrix */}
-      <div className="bg-white border border-slate-200 divide-y divide-slate-200">
+      <div className="bg-[#0b1922] border border-[#9cd9dc]/25 rounded-lg divide-y divide-[#d8dcd5]/15">
         {GUARANTEES.map((item) => (
           <div key={item.code} className="p-5 flex flex-col sm:flex-row sm:items-start gap-4">
-            <span className="font-mono text-xs font-semibold text-blue-700 w-10 shrink-0 pt-0.5">
+            <span className="font-mono text-xs font-semibold text-[#9cd9dc] w-10 shrink-0 pt-0.5">
               {item.code}
             </span>
             <div className="min-w-0">
-              <h2 className="text-sm font-semibold text-slate-900">{item.title}</h2>
-              <p className="text-sm text-slate-600 mt-1 leading-relaxed">{item.mechanism}</p>
+              <h2 className="text-sm font-semibold text-[#f4efe8]">{item.title}</h2>
+              <p className="text-sm text-[#c7d3d8] mt-1 leading-relaxed">{item.mechanism}</p>
             </div>
           </div>
         ))}

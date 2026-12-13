@@ -107,19 +107,19 @@ export function AuthCard({
   return (
     <div className="w-full max-w-md">
       {pendingDocId && (
-        <div className="mb-5 border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 rounded-md">
+        <div className="mb-5 border border-[#9cd9dc]/40 bg-[#0b1922] px-4 py-3 text-sm text-[#e8dfd4] rounded-lg">
           Sign in to verify your access to document{' '}
-          <span className="font-mono text-xs text-amber-950">{pendingDocId.slice(0, 12)}…</span>
+          <span className="font-mono text-xs text-[#9cd9dc]">{pendingDocId.slice(0, 12)}…</span>
         </div>
       )}
 
-      <div className="bg-white border border-slate-200 shadow-sm rounded-lg p-7 sm:p-8">
-        <div className="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
+      <div className="bg-[#0a171e] border border-[#9cd9dc]/30 shadow-2xl rounded-lg p-7 sm:p-8">
+        <div className="flex items-center justify-between border-b border-[#d8dcd5]/20 pb-4 mb-6">
           <div>
-            <h2 className="text-xl font-semibold text-slate-900">
+            <h2 className="text-xl font-semibold text-[#f6f1ea]">
               {mode === 'login' ? 'Sign in to your vault' : 'Create your account'}
             </h2>
-            <p className="text-sm text-slate-500 mt-1">
+            <p className="text-sm text-[#b7c5ca] mt-1">
               {mode === 'login'
                 ? 'Authenticate with your server-verified credentials.'
                 : 'Start with a private vault. Files remain hidden until shared.'}
@@ -127,7 +127,11 @@ export function AuthCard({
           </div>
         </div>
 
-        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-md mb-6" role="tablist" aria-label="Authentication mode">
+        <div
+          className="flex items-center gap-1 p-1 bg-[#050f15] border border-[#9cd9dc]/20 rounded-md mb-6"
+          role="tablist"
+          aria-label="Authentication mode"
+        >
           <button
             type="button"
             role="tab"
@@ -136,10 +140,10 @@ export function AuthCard({
               setMode('login');
               setError(null);
             }}
-            className={`flex-1 py-2 px-3 text-sm font-medium rounded transition-colors whitespace-nowrap ${
+            className={`flex-1 py-2 px-3 text-sm font-medium rounded transition-colors whitespace-nowrap cursor-pointer ${
               mode === 'login'
-                ? 'bg-white text-slate-900 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#0f2933] text-[#9cd9dc] border border-[#9cd9dc]/35'
+                : 'text-[#b7c5ca] hover:text-[#f4efe8]'
             }`}
           >
             Sign in
@@ -152,10 +156,10 @@ export function AuthCard({
               setMode('signup');
               setError(null);
             }}
-            className={`flex-1 py-2 px-3 text-sm font-medium rounded transition-colors whitespace-nowrap ${
+            className={`flex-1 py-2 px-3 text-sm font-medium rounded transition-colors whitespace-nowrap cursor-pointer ${
               mode === 'signup'
-                ? 'bg-white text-slate-900 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#0f2933] text-[#9cd9dc] border border-[#9cd9dc]/35'
+                : 'text-[#b7c5ca] hover:text-[#f4efe8]'
             }`}
           >
             Register
@@ -165,7 +169,7 @@ export function AuthCard({
         {error && (
           <div
             role="alert"
-            className="mb-5 border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-800 rounded-md"
+            className="mb-5 border border-red-700/60 bg-red-950/70 px-3.5 py-2.5 text-sm text-red-200 rounded-md"
           >
             {error}
           </div>
@@ -174,7 +178,7 @@ export function AuthCard({
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           {mode === 'signup' && (
             <div>
-              <label htmlFor="auth-name" className="block text-sm font-medium text-slate-700 mb-1.5">
+              <label htmlFor="auth-name" className="block text-sm font-medium text-[#d2dde1] mb-1.5">
                 Full name
               </label>
               <input
@@ -187,13 +191,13 @@ export function AuthCard({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Priya Nair"
-                className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
+                className="w-full h-10 px-3 text-sm bg-[#050f15] border border-[#9cd9dc]/30 rounded-md text-[#f4efe8] placeholder:text-[#7f949b] focus:outline-none focus:ring-2 focus:ring-[#9cd9dc] focus:border-[#9cd9dc]"
               />
             </div>
           )}
 
           <div>
-            <label htmlFor="auth-email" className="block text-sm font-medium text-slate-700 mb-1.5">
+            <label htmlFor="auth-email" className="block text-sm font-medium text-[#d2dde1] mb-1.5">
               Work email
             </label>
             <input
@@ -206,12 +210,12 @@ export function AuthCard({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@company.com"
-              className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
+              className="w-full h-10 px-3 text-sm bg-[#050f15] border border-[#9cd9dc]/30 rounded-md text-[#f4efe8] placeholder:text-[#7f949b] focus:outline-none focus:ring-2 focus:ring-[#9cd9dc] focus:border-[#9cd9dc]"
             />
           </div>
 
           <div>
-            <label htmlFor="auth-password" className="block text-sm font-medium text-slate-700 mb-1.5">
+            <label htmlFor="auth-password" className="block text-sm font-medium text-[#d2dde1] mb-1.5">
               Password
             </label>
             <input
@@ -223,26 +227,26 @@ export function AuthCard({
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder={mode === 'signup' ? 'Minimum 8 characters' : 'Enter your password'}
-              className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
+              className="w-full h-10 px-3 text-sm bg-[#050f15] border border-[#9cd9dc]/30 rounded-md text-[#f4efe8] placeholder:text-[#7f949b] focus:outline-none focus:ring-2 focus:ring-[#9cd9dc] focus:border-[#9cd9dc]"
             />
           </div>
 
           {mode === 'signup' && authStatus?.adminClaimAvailable && (
-            <div className="pt-2 border-t border-slate-200">
-              <label className="flex items-start gap-2.5 text-sm text-slate-700 cursor-pointer">
+            <div className="pt-3 border-t border-[#d8dcd5]/20">
+              <label className="flex items-start gap-2.5 text-sm text-[#d2dde1] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={claimAdmin}
                   onChange={(e) => setClaimAdmin(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 border-slate-300 text-blue-700 focus:ring-blue-600"
+                  className="mt-0.5 h-4 w-4 accent-[#9cd9dc] border-[#9cd9dc]/40 bg-[#050f15]"
                 />
                 <span>
-                  <span className="font-medium text-slate-900">
+                  <span className="font-medium text-[#f4efe8]">
                     {authStatus.requiresPasscode
                       ? 'Register as workspace administrator'
                       : 'Initialize first-run workspace administrator'}
                   </span>
-                  <span className="block text-xs text-slate-500 mt-0.5">
+                  <span className="block text-xs text-[#9bb0b6] mt-0.5">
                     Grants workspace-wide audit log visibility. Locks automatically once claimed.
                   </span>
                 </span>
@@ -252,7 +256,7 @@ export function AuthCard({
                 <div className="mt-3">
                   <label
                     htmlFor="auth-admin-passcode"
-                    className="block text-xs font-medium text-slate-700 mb-1"
+                    className="block text-xs font-medium text-[#d2dde1] mb-1"
                   >
                     Admin bootstrap passcode
                   </label>
@@ -262,7 +266,7 @@ export function AuthCard({
                     value={adminPasscode}
                     onChange={(e) => setAdminPasscode(e.target.value)}
                     placeholder="Enter server-configured passcode"
-                    className="w-full h-9 px-3 text-sm bg-white border border-slate-300 rounded-md text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full h-9 px-3 text-sm bg-[#050f15] border border-[#9cd9dc]/30 rounded-md text-[#f4efe8] placeholder:text-[#7f949b] focus:outline-none focus:ring-2 focus:ring-[#9cd9dc]"
                   />
                 </div>
               )}
@@ -300,13 +304,13 @@ export function AuthScreen({
   onBackToHome,
 }: AuthScreenProps) {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#050c11] text-[#e8dfd4] flex flex-col lg:flex-row">
       {/* Left architectural security manifesto column */}
-      <aside className="lg:w-[46%] bg-slate-900 text-slate-100 px-8 py-12 lg:px-14 lg:py-16 flex flex-col justify-between">
+      <aside className="lg:w-[46%] bg-[#07131b] border-b lg:border-b-0 lg:border-r border-[#d8dcd5]/20 text-[#e8dfd4] px-8 py-12 lg:px-14 lg:py-16 flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2.5 text-white">
-              <ShieldCheck className="w-6 h-6 text-blue-400 shrink-0" aria-hidden="true" />
+            <div className="flex items-center gap-2.5 text-[#f4efe8]">
+              <ShieldCheck className="w-6 h-6 text-[#9cd9dc] shrink-0" aria-hidden="true" />
               <span className="font-semibold text-xl tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>
                 TrustVault
               </span>
@@ -315,7 +319,7 @@ export function AuthScreen({
               <button
                 type="button"
                 onClick={onBackToHome}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#c7d3d8] hover:text-[#9cd9dc] transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Back to home</span>
@@ -324,40 +328,40 @@ export function AuthScreen({
           </div>
 
           <div className="mt-14 max-w-md">
-            <h1 className="text-3xl lg:text-4xl font-semibold tracking-tight text-white leading-tight [text-wrap:balance]">
+            <h1 className="text-3xl lg:text-4xl font-semibold tracking-tight text-[#f6f1ea] leading-tight [text-wrap:balance]">
               Confidential documents, enforced on the server.
             </h1>
-            <p className="mt-4 text-base text-slate-300 leading-relaxed">
+            <p className="mt-4 text-base text-[#cbd5db] leading-relaxed">
               Every file stays private until explicitly shared. Permissions are checked on every server request, revocations take effect immediately, and every security event is written to a hash-chained append-only ledger.
             </p>
           </div>
 
-          <div className="mt-12 space-y-6 border-t border-slate-800 pt-8 max-w-md">
+          <div className="mt-12 space-y-6 border-t border-[#d8dcd5]/20 pt-8 max-w-md">
             <div className="flex items-start gap-3.5">
-              <Lock className="w-4 h-4 text-blue-400 mt-1 shrink-0" aria-hidden="true" />
+              <Lock className="w-4 h-4 text-[#9cd9dc] mt-1 shrink-0" aria-hidden="true" />
               <div>
-                <h2 className="text-sm font-semibold text-white">Zero unauthorized reachability</h2>
-                <p className="text-sm text-slate-400 mt-0.5 leading-relaxed">
+                <h2 className="text-sm font-semibold text-[#f4efe8]">Zero unauthorized reachability</h2>
+                <p className="text-sm text-[#b7c5ca] mt-0.5 leading-relaxed">
                   Files live outside public web routes and stream only after live server-side session and share verification.
                 </p>
               </div>
             </div>
 
             <div className="flex items-start gap-3.5">
-              <KeyRound className="w-4 h-4 text-blue-400 mt-1 shrink-0" aria-hidden="true" />
+              <KeyRound className="w-4 h-4 text-[#9cd9dc] mt-1 shrink-0" aria-hidden="true" />
               <div>
-                <h2 className="text-sm font-semibold text-white">Instant revocation across every link</h2>
-                <p className="text-sm text-slate-400 mt-0.5 leading-relaxed">
+                <h2 className="text-sm font-semibold text-[#f4efe8]">Instant revocation across every link</h2>
+                <p className="text-sm text-[#b7c5ca] mt-0.5 leading-relaxed">
                   Revoking access invalidates direct links, share tokens, and document IDs on the very next request with strict no-store headers.
                 </p>
               </div>
             </div>
 
             <div className="flex items-start gap-3.5">
-              <FileCheck2 className="w-4 h-4 text-blue-400 mt-1 shrink-0" aria-hidden="true" />
+              <FileCheck2 className="w-4 h-4 text-[#9cd9dc] mt-1 shrink-0" aria-hidden="true" />
               <div>
-                <h2 className="text-sm font-semibold text-white">Tamper-evident audit trail</h2>
-                <p className="text-sm text-slate-400 mt-0.5 leading-relaxed">
+                <h2 className="text-sm font-semibold text-[#f4efe8]">Tamper-evident audit trail</h2>
+                <p className="text-sm text-[#b7c5ca] mt-0.5 leading-relaxed">
                   Database triggers forbid edits or deletions while SHA-256 hash chaining detects any gap or alteration.
                 </p>
               </div>
@@ -365,19 +369,19 @@ export function AuthScreen({
           </div>
         </div>
 
-        <p className="mt-12 text-xs text-slate-500">
+        <p className="mt-12 text-xs font-mono uppercase tracking-wider text-[#9bb0b6]">
           Server-side sessions · Scrypt password hashing · Append-only SQLite ledger
         </p>
       </aside>
 
       {/* Right authentication workspace */}
-      <main className="flex-1 flex flex-col items-center justify-center px-6 py-12 lg:px-16">
+      <main className="flex-1 flex flex-col items-center justify-center px-6 py-12 lg:px-16 bg-[#050c11]">
         {onBackToHome && (
           <div className="w-full max-w-md mb-4">
             <button
               type="button"
               onClick={onBackToHome}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#c7d3d8] hover:text-[#9cd9dc] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>Back to TrustVault home</span>

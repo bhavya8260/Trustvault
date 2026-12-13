@@ -219,7 +219,7 @@ export default function App() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center text-sm text-slate-600">
+      <div className="min-h-screen bg-[#050c11] flex items-center justify-center text-sm text-[#9cd9dc] font-mono">
         Verifying session…
       </div>
     );
@@ -283,8 +283,8 @@ export default function App() {
   ];
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-white border-r border-slate-200">
-      <div className="h-16 px-6 flex items-center justify-between border-b border-slate-200 shrink-0">
+    <div className="flex flex-col h-full bg-[#0a171e] border-r border-[#d8dcd5]/20">
+      <div className="h-16 px-6 flex items-center justify-between border-b border-[#d8dcd5]/20 shrink-0">
         <a
           href="/"
           onClick={(e) => {
@@ -292,9 +292,9 @@ export default function App() {
             setActiveTab('owned');
             setMobileNavOpen(false);
           }}
-          className="flex items-center gap-2.5 text-slate-900 whitespace-nowrap shrink-0"
+          className="flex items-center gap-2.5 text-[#f4efe8] whitespace-nowrap shrink-0"
         >
-          <ShieldCheck className="w-5 h-5 text-blue-700 shrink-0" aria-hidden="true" />
+          <ShieldCheck className="w-5 h-5 text-[#9cd9dc] shrink-0" aria-hidden="true" />
           <span className="font-semibold text-lg tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>
             TrustVault
           </span>
@@ -303,13 +303,13 @@ export default function App() {
           type="button"
           onClick={() => setMobileNavOpen(false)}
           aria-label="Close navigation menu"
-          className="md:hidden p-2 text-slate-500 hover:text-slate-900"
+          className="md:hidden p-2 text-[#b7c5ca] hover:text-[#f4efe8]"
         >
           <X className="w-5 h-5" aria-hidden="true" />
         </button>
       </div>
 
-      <nav className="flex-1 px-3 py-5 space-y-1" aria-label="Workspace navigation">
+      <nav className="flex-1 px-3 py-5 space-y-1.5" aria-label="Workspace navigation">
         {navItems.map((item) => {
           const isActive = activeTab === item.id;
           return (
@@ -324,10 +324,10 @@ export default function App() {
                 setMobileNavOpen(false);
               }}
               aria-current={isActive ? 'page' : undefined}
-              className={`w-full flex items-center justify-between px-3 py-2.5 text-sm font-medium rounded-md transition-colors whitespace-nowrap ${
+              className={`w-full flex items-center justify-between px-3 py-2.5 text-sm font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                 isActive
-                  ? 'bg-blue-50 text-blue-800'
-                  : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+                  ? 'bg-[#0f2933] text-[#9cd9dc] border border-[#9cd9dc]/35'
+                  : 'text-[#c7d3d8] hover:bg-[#0e202a] hover:text-[#f4efe8] border border-transparent'
               }`}
             >
               <span className="flex items-center gap-2.5">
@@ -335,18 +335,18 @@ export default function App() {
                 <span>{item.label}</span>
               </span>
               {typeof item.count === 'number' && (
-                <span className="font-mono text-xs tabular-nums text-slate-500">{item.count}</span>
+                <span className="font-mono text-xs tabular-nums text-[#9bb0b6]">{item.count}</span>
               )}
             </button>
           );
         })}
       </nav>
 
-      <div className="p-4 border-t border-slate-200 space-y-3 shrink-0">
+      <div className="p-4 border-t border-[#d8dcd5]/20 space-y-3 shrink-0">
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-slate-900 truncate">{user.name}</p>
-          <p className="text-xs text-slate-500 truncate">{user.email}</p>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-sm font-semibold text-[#f4efe8] truncate">{user.name}</p>
+          <p className="text-xs text-[#b7c5ca] truncate">{user.email}</p>
+          <p className="text-xs font-mono text-[#9cd9dc] mt-0.5">
             {user.role === 'admin' ? 'Workspace Administrator' : 'Vault Member'}
           </p>
         </div>
@@ -359,7 +359,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex">
+    <div className="min-h-screen bg-[#050c11] text-[#e8dfd4] flex">
       {/* Desktop Sidebar */}
       <aside className="hidden md:block w-[256px] shrink-0 sticky top-0 h-screen">
         {sidebarContent}
@@ -373,7 +373,7 @@ export default function App() {
             type="button"
             aria-label="Dismiss navigation drawer"
             onClick={() => setMobileNavOpen(false)}
-            className="flex-1 bg-slate-900/40"
+            className="flex-1 bg-black/70"
           />
         </div>
       )}
@@ -381,22 +381,22 @@ export default function App() {
       {/* Main Column */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top Bar Contract: Breadcrumb Left — Primary Action Right */}
-        <header className="h-16 bg-white border-b border-slate-200 px-4 sm:px-8 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <header className="h-16 bg-[#0a171e]/95 backdrop-blur border-b border-[#d8dcd5]/20 px-4 sm:px-8 flex items-center justify-between gap-4 sticky top-0 z-30">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
               aria-label="Open navigation menu"
-              className="md:hidden p-2 -ml-2 text-slate-600 hover:text-slate-900"
+              className="md:hidden p-2 -ml-2 text-[#c7d3d8] hover:text-[#f4efe8]"
             >
               <Menu className="w-5 h-5" aria-hidden="true" />
             </button>
-            <div className="text-sm text-slate-500 flex items-center gap-2 truncate">
+            <div className="text-sm text-[#9bb0b6] flex items-center gap-2 truncate">
               <span className="hidden sm:inline">Workspace</span>
               <span className="hidden sm:inline" aria-hidden="true">
                 /
               </span>
-              <span className="font-semibold text-slate-900 truncate">{breadcrumbLabel}</span>
+              <span className="font-semibold text-[#f4efe8] truncate">{breadcrumbLabel}</span>
             </div>
           </div>
 
@@ -411,10 +411,10 @@ export default function App() {
           {actionBanner && (
             <div
               role="status"
-              className={`mb-6 px-4 py-3 border text-sm flex items-center justify-between gap-4 ${
+              className={`mb-6 px-4 py-3 border rounded-lg text-sm flex items-center justify-between gap-4 ${
                 actionBanner.kind === 'error'
-                  ? 'border-red-200 bg-red-50 text-red-800'
-                  : 'border-slate-200 bg-white text-slate-800'
+                  ? 'border-red-700/60 bg-red-950/70 text-red-200'
+                  : 'border-[#9cd9dc]/35 bg-[#0b1922] text-[#e8dfd4]'
               }`}
             >
               <span>{actionBanner.text}</span>
@@ -422,7 +422,7 @@ export default function App() {
                 type="button"
                 onClick={() => setActionBanner(null)}
                 aria-label="Dismiss notification"
-                className="text-xs font-medium underline underline-offset-2 whitespace-nowrap shrink-0"
+                className="text-xs font-medium text-[#9cd9dc] hover:text-white underline underline-offset-2 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Dismiss
               </button>
@@ -434,15 +434,15 @@ export default function App() {
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                  <h1 className="text-2xl font-semibold tracking-tight text-slate-900">My Documents</h1>
-                  <p className="text-sm text-slate-600 mt-1">
+                  <h1 className="text-2xl font-semibold tracking-tight text-[#f6f1ea]">My Documents</h1>
+                  <p className="text-sm text-[#c7d3d8] mt-1">
                     Files you own. New uploads are private by default until you share them.
                   </p>
                 </div>
 
                 <div className="relative w-full sm:w-72">
                   <Search
-                    className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
+                    className="w-4 h-4 text-[#9bb0b6] absolute left-3 top-1/2 -translate-y-1/2"
                     aria-hidden="true"
                   />
                   <label htmlFor="owned-search-input" className="sr-only">
@@ -454,33 +454,33 @@ export default function App() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Filter by title or filename…"
-                    className="w-full h-9 pl-9 pr-3 text-sm bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full h-9 pl-9 pr-3 text-sm bg-[#050f15] border border-[#9cd9dc]/30 rounded-md text-[#f4efe8] placeholder:text-[#7f949b] focus:outline-none focus:ring-2 focus:ring-[#9cd9dc]"
                   />
                 </div>
               </div>
 
               {docsError && (
-                <div role="alert" className="border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+                <div role="alert" className="border border-red-700/60 bg-red-950/70 rounded-lg px-4 py-3 text-sm text-red-200">
                   {docsError}
                 </div>
               )}
 
               {docsLoading ? (
-                <div className="bg-white border border-slate-200 divide-y divide-slate-200">
+                <div className="bg-[#0b1922] border border-[#9cd9dc]/25 rounded-lg divide-y divide-[#d8dcd5]/15">
                   {[1, 2, 3].map((row) => (
                     <div key={row} className="h-14 px-5 flex items-center justify-between animate-pulse">
-                      <div className="h-4 w-48 bg-slate-200" />
-                      <div className="h-4 w-32 bg-slate-100" />
+                      <div className="h-4 w-48 bg-[#132936] rounded" />
+                      <div className="h-4 w-32 bg-[#0f222d] rounded" />
                     </div>
                   ))}
                 </div>
               ) : filteredOwned.length === 0 ? (
-                <div className="bg-white border border-slate-200 px-6 py-14 text-center">
-                  <FileText className="w-8 h-8 text-slate-400 mx-auto mb-3" aria-hidden="true" />
-                  <h2 className="text-base font-semibold text-slate-900">
+                <div className="bg-[#0b1922] border border-[#9cd9dc]/25 rounded-lg px-6 py-14 text-center">
+                  <FileText className="w-8 h-8 text-[#9cd9dc] mx-auto mb-3" aria-hidden="true" />
+                  <h2 className="text-base font-semibold text-[#f4efe8]">
                     {ownedDocs.length === 0 ? 'Your vault is empty' : 'No matching documents'}
                   </h2>
-                  <p className="text-sm text-slate-600 mt-1 max-w-md mx-auto">
+                  <p className="text-sm text-[#c7d3d8] mt-1 max-w-md mx-auto">
                     {ownedDocs.length === 0
                       ? 'Upload a confidential document to store it privately on the server. Only you can access it until you grant permission.'
                       : 'Try clearing your search filter to see all documents you own.'}
@@ -495,20 +495,20 @@ export default function App() {
               ) : (
                 <>
                   {/* Mobile & Tablet List */}
-                  <div className="lg:hidden bg-white border border-slate-200 divide-y divide-slate-200">
+                  <div className="lg:hidden bg-[#0b1922] border border-[#9cd9dc]/25 rounded-lg divide-y divide-[#d8dcd5]/15">
                     {filteredOwned.map((doc) => (
                       <div key={doc.id} className="p-4 space-y-3">
                         <div className="min-w-0">
-                          <p className="font-medium text-slate-900 truncate">{doc.title}</p>
-                          <p className="text-xs text-slate-500 truncate mt-0.5">
+                          <p className="font-medium text-[#f4efe8] truncate">{doc.title}</p>
+                          <p className="text-xs text-[#9bb0b6] truncate mt-0.5">
                             {doc.original_filename} ·{' '}
                             <span className="font-mono tabular-nums">{formatBytes(doc.size_bytes)}</span>
                           </p>
                           <p className="text-xs mt-1">
                             {doc.active_share_count === 0 ? (
-                              <span className="text-slate-600">Private (Owner only)</span>
+                              <span className="text-[#9bb0b6]">Private (Owner only)</span>
                             ) : (
-                              <span className="text-blue-800 font-medium">
+                              <span className="text-[#9cd9dc] font-medium">
                                 Shared with {doc.active_share_count}{' '}
                                 {doc.active_share_count === 1 ? 'colleague' : 'colleagues'}
                               </span>
@@ -562,40 +562,40 @@ export default function App() {
                   </div>
 
                   {/* Desktop Table */}
-                  <div className="hidden lg:block bg-white border border-slate-200 overflow-x-auto">
+                  <div className="hidden lg:block bg-[#0b1922] border border-[#9cd9dc]/25 rounded-lg overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                       <thead>
-                        <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
-                          <th className="py-2.5 px-4 whitespace-nowrap">Document</th>
-                          <th className="py-2.5 px-4 whitespace-nowrap">Access Scope</th>
-                          <th className="py-2.5 px-4 whitespace-nowrap text-right">Size</th>
-                          <th className="py-2.5 px-4 whitespace-nowrap">Uploaded</th>
-                          <th className="py-2.5 px-4 whitespace-nowrap text-right">Actions</th>
+                        <tr className="border-b border-[#d8dcd5]/20 bg-[#071218] text-xs font-semibold text-[#9cd9dc] font-mono uppercase tracking-wider">
+                          <th className="py-3 px-4 whitespace-nowrap">Document</th>
+                          <th className="py-3 px-4 whitespace-nowrap">Access Scope</th>
+                          <th className="py-3 px-4 whitespace-nowrap text-right">Size</th>
+                          <th className="py-3 px-4 whitespace-nowrap">Uploaded</th>
+                          <th className="py-3 px-4 whitespace-nowrap text-right">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-200 text-sm">
+                      <tbody className="divide-y divide-[#d8dcd5]/15 text-sm">
                         {filteredOwned.map((doc) => (
-                          <tr key={doc.id} className="hover:bg-slate-50/70 transition-colors">
+                          <tr key={doc.id} className="hover:bg-[#0f222d] transition-colors">
                             <td className="py-3 px-4 max-w-xs">
-                              <p className="font-medium text-slate-900 truncate">{doc.title}</p>
-                              <p className="text-xs text-slate-500 truncate mt-0.5">
+                              <p className="font-medium text-[#f4efe8] truncate">{doc.title}</p>
+                              <p className="text-xs text-[#9bb0b6] truncate mt-0.5">
                                 {doc.original_filename} · <span className="font-mono">{doc.id.slice(0, 8)}</span>
                               </p>
                             </td>
                             <td className="py-3 px-4 whitespace-nowrap text-xs">
                               {doc.active_share_count === 0 ? (
-                                <span className="text-slate-600">Private (Owner only)</span>
+                                <span className="text-[#9bb0b6]">Private (Owner only)</span>
                               ) : (
-                                <span className="text-blue-800 font-medium">
+                                <span className="text-[#9cd9dc] font-medium">
                                   Shared with {doc.active_share_count}{' '}
                                   {doc.active_share_count === 1 ? 'colleague' : 'colleagues'}
                                 </span>
                               )}
                             </td>
-                            <td className="py-3 px-4 text-right font-mono text-xs text-slate-600 tabular-nums whitespace-nowrap">
+                            <td className="py-3 px-4 text-right font-mono text-xs text-[#c7d3d8] tabular-nums whitespace-nowrap">
                               {formatBytes(doc.size_bytes)}
                             </td>
-                            <td className="py-3 px-4 font-mono text-xs text-slate-600 tabular-nums whitespace-nowrap">
+                            <td className="py-3 px-4 font-mono text-xs text-[#c7d3d8] tabular-nums whitespace-nowrap">
                               {formatTimestamp(doc.created_at)}
                             </td>
                             <td className="py-3 px-4 text-right whitespace-nowrap">
@@ -657,15 +657,15 @@ export default function App() {
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                  <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Shared With Me</h1>
-                  <p className="text-sm text-slate-600 mt-1">
+                  <h1 className="text-2xl font-semibold tracking-tight text-[#f6f1ea]">Shared With Me</h1>
+                  <p className="text-sm text-[#c7d3d8] mt-1">
                     Documents colleagues have actively granted you access to. Revoked items are immediately inaccessible.
                   </p>
                 </div>
 
                 <div className="relative w-full sm:w-72">
                   <Search
-                    className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
+                    className="w-4 h-4 text-[#9bb0b6] absolute left-3 top-1/2 -translate-y-1/2"
                     aria-hidden="true"
                   />
                   <label htmlFor="shared-search-input" className="sr-only">
@@ -677,42 +677,42 @@ export default function App() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Filter by title or owner…"
-                    className="w-full h-9 pl-9 pr-3 text-sm bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full h-9 pl-9 pr-3 text-sm bg-[#050f15] border border-[#9cd9dc]/30 rounded-md text-[#f4efe8] placeholder:text-[#7f949b] focus:outline-none focus:ring-2 focus:ring-[#9cd9dc]"
                   />
                 </div>
               </div>
 
               {docsLoading ? (
-                <div className="bg-white border border-slate-200 p-8 text-sm text-slate-500 text-center">
+                <div className="bg-[#0b1922] border border-[#9cd9dc]/25 rounded-lg p-8 text-sm text-[#9bb0b6] text-center">
                   Loading shared documents…
                 </div>
               ) : filteredShared.length === 0 ? (
-                <div className="bg-white border border-slate-200 px-6 py-14 text-center">
-                  <Users className="w-8 h-8 text-slate-400 mx-auto mb-3" aria-hidden="true" />
-                  <h2 className="text-base font-semibold text-slate-900">
+                <div className="bg-[#0b1922] border border-[#9cd9dc]/25 rounded-lg px-6 py-14 text-center">
+                  <Users className="w-8 h-8 text-[#9cd9dc] mx-auto mb-3" aria-hidden="true" />
+                  <h2 className="text-base font-semibold text-[#f4efe8]">
                     {sharedDocs.length === 0 ? 'No documents shared with you' : 'No matching shared documents'}
                   </h2>
-                  <p className="text-sm text-slate-600 mt-1 max-w-md mx-auto">
-                    When another user shares a document with <span className="font-medium text-slate-800">{user.email}</span>, it will appear here at the exact permission level they granted.
+                  <p className="text-sm text-[#c7d3d8] mt-1 max-w-md mx-auto">
+                    When another user shares a document with <span className="font-medium text-[#9cd9dc]">{user.email}</span>, it will appear here at the exact permission level they granted.
                   </p>
                 </div>
               ) : (
                 <>
                   {/* Mobile & Tablet Shared List */}
-                  <div className="lg:hidden bg-white border border-slate-200 divide-y divide-slate-200">
+                  <div className="lg:hidden bg-[#0b1922] border border-[#9cd9dc]/25 rounded-lg divide-y divide-[#d8dcd5]/15">
                     {filteredShared.map((doc) => (
                       <div key={doc.share_id} className="p-4 space-y-3">
                         <div className="min-w-0">
-                          <p className="font-medium text-slate-900 truncate">{doc.title}</p>
-                          <p className="text-xs text-slate-500 truncate mt-0.5">
+                          <p className="font-medium text-[#f4efe8] truncate">{doc.title}</p>
+                          <p className="text-xs text-[#9bb0b6] truncate mt-0.5">
                             Owner: {doc.owner_email} ·{' '}
                             <span className="font-mono tabular-nums">{formatBytes(doc.size_bytes)}</span>
                           </p>
                           <p className="text-xs font-semibold mt-1">
                             {doc.permission === 'download' ? (
-                              <span className="text-emerald-700">View &amp; Download</span>
+                              <span className="text-emerald-300">View &amp; Download</span>
                             ) : (
-                              <span className="text-amber-700">View only</span>
+                              <span className="text-amber-300">View only</span>
                             )}
                           </p>
                         </div>
@@ -728,6 +728,7 @@ export default function App() {
                           {doc.permission === 'download' ? (
                             <UiverseButton
                               size="sm"
+                              variant="primary"
                               onClick={() => handleDownload(doc.id, doc.original_filename)}
                               aria-label={`Download "${doc.title}"`}
                             >
@@ -735,7 +736,7 @@ export default function App() {
                               Download
                             </UiverseButton>
                           ) : (
-                            <span className="text-xs text-slate-400 px-1">Download restricted</span>
+                            <span className="text-xs text-[#9bb0b6] px-1">Download restricted</span>
                           )}
                         </div>
                       </div>
@@ -743,40 +744,40 @@ export default function App() {
                   </div>
 
                   {/* Desktop Shared Table */}
-                  <div className="hidden lg:block bg-white border border-slate-200 overflow-x-auto">
+                  <div className="hidden lg:block bg-[#0b1922] border border-[#9cd9dc]/25 rounded-lg overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                       <thead>
-                        <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
-                          <th className="py-2.5 px-4 whitespace-nowrap">Document</th>
-                          <th className="py-2.5 px-4 whitespace-nowrap">Owner</th>
-                          <th className="py-2.5 px-4 whitespace-nowrap">Permission</th>
-                          <th className="py-2.5 px-4 whitespace-nowrap text-right">Size</th>
-                          <th className="py-2.5 px-4 whitespace-nowrap">Shared On</th>
-                          <th className="py-2.5 px-4 whitespace-nowrap text-right">Actions</th>
+                        <tr className="border-b border-[#d8dcd5]/20 bg-[#071218] text-xs font-semibold text-[#9cd9dc] font-mono uppercase tracking-wider">
+                          <th className="py-3 px-4 whitespace-nowrap">Document</th>
+                          <th className="py-3 px-4 whitespace-nowrap">Owner</th>
+                          <th className="py-3 px-4 whitespace-nowrap">Permission</th>
+                          <th className="py-3 px-4 whitespace-nowrap text-right">Size</th>
+                          <th className="py-3 px-4 whitespace-nowrap">Shared On</th>
+                          <th className="py-3 px-4 whitespace-nowrap text-right">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-200 text-sm">
+                      <tbody className="divide-y divide-[#d8dcd5]/15 text-sm">
                         {filteredShared.map((doc) => (
-                          <tr key={doc.share_id} className="hover:bg-slate-50/70 transition-colors">
+                          <tr key={doc.share_id} className="hover:bg-[#0f222d] transition-colors">
                             <td className="py-3 px-4 max-w-xs">
-                              <p className="font-medium text-slate-900 truncate">{doc.title}</p>
-                              <p className="text-xs text-slate-500 truncate mt-0.5">{doc.original_filename}</p>
+                              <p className="font-medium text-[#f4efe8] truncate">{doc.title}</p>
+                              <p className="text-xs text-[#9bb0b6] truncate mt-0.5">{doc.original_filename}</p>
                             </td>
                             <td className="py-3 px-4 whitespace-nowrap">
-                              <p className="text-sm text-slate-900">{doc.owner_name}</p>
-                              <p className="text-xs text-slate-500">{doc.owner_email}</p>
+                              <p className="text-sm text-[#f4efe8]">{doc.owner_name}</p>
+                              <p className="text-xs text-[#9bb0b6]">{doc.owner_email}</p>
                             </td>
                             <td className="py-3 px-4 whitespace-nowrap text-xs font-semibold">
                               {doc.permission === 'download' ? (
-                                <span className="text-emerald-700">View &amp; Download</span>
+                                <span className="text-emerald-300">View &amp; Download</span>
                               ) : (
-                                <span className="text-amber-700">View only</span>
+                                <span className="text-amber-300">View only</span>
                               )}
                             </td>
-                            <td className="py-3 px-4 text-right font-mono text-xs text-slate-600 tabular-nums whitespace-nowrap">
+                            <td className="py-3 px-4 text-right font-mono text-xs text-[#c7d3d8] tabular-nums whitespace-nowrap">
                               {formatBytes(doc.size_bytes)}
                             </td>
-                            <td className="py-3 px-4 font-mono text-xs text-slate-600 tabular-nums whitespace-nowrap">
+                            <td className="py-3 px-4 font-mono text-xs text-[#c7d3d8] tabular-nums whitespace-nowrap">
                               {formatTimestamp(doc.granted_at)}
                             </td>
                             <td className="py-3 px-4 text-right whitespace-nowrap">
@@ -792,6 +793,7 @@ export default function App() {
                                 {doc.permission === 'download' ? (
                                   <UiverseButton
                                     size="sm"
+                                    variant="primary"
                                     onClick={() => handleDownload(doc.id, doc.original_filename)}
                                     aria-label={`Download "${doc.title}"`}
                                   >
@@ -799,7 +801,7 @@ export default function App() {
                                     Download
                                   </UiverseButton>
                                 ) : (
-                                  <span className="text-xs text-slate-400 px-2">Download restricted</span>
+                                  <span className="text-xs text-[#9bb0b6] px-2">Download restricted</span>
                                 )}
                               </div>
                             </td>
@@ -869,16 +871,16 @@ export default function App() {
       {/* Delete Confirmation Dialog */}
       {confirmDeleteDoc && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-xs p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="delete-confirm-title"
         >
-          <div className="w-full max-w-md bg-white border border-slate-200 p-6 space-y-4">
-            <h2 id="delete-confirm-title" className="text-base font-semibold text-slate-900">
+          <div className="w-full max-w-md bg-[#0a171e] border border-[#9cd9dc]/30 rounded-lg shadow-2xl p-6 space-y-4">
+            <h2 id="delete-confirm-title" className="text-base font-semibold text-[#f6f1ea]">
               Delete &ldquo;{confirmDeleteDoc.title}&rdquo;?
             </h2>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm text-[#c7d3d8] leading-relaxed">
               This permanently removes the file from vault storage and revokes all active shares. Historical audit log entries for this document remain intact in the append-only ledger.
             </p>
             <div className="flex items-center justify-end gap-3 pt-2">
