@@ -129,10 +129,10 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
           </nav>
 
           <div className="flex items-center gap-3 shrink-0">
-            <UiverseButton size="sm" onDark onClick={() => onNavigateAuth('login')}>
+            <UiverseButton size="sm" variant="vanta-secondary" onClick={() => onNavigateAuth('login')}>
               Sign in
             </UiverseButton>
-            <UiverseButton size="sm" variant="primary" onDark onClick={() => onNavigateAuth('signup')}>
+            <UiverseButton size="sm" variant="vanta-primary" onClick={() => onNavigateAuth('signup')}>
               Sign up
             </UiverseButton>
           </div>
@@ -165,7 +165,7 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <UiverseButton variant="primary" onDark onClick={() => onNavigateAuth('signup')}>
+                <UiverseButton variant="vanta-primary" onClick={() => onNavigateAuth('signup')}>
                   <svg
                     viewBox="0 0 24 24"
                     width="18"
@@ -181,7 +181,7 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
                   </svg>
                   <span>Create free account</span>
                 </UiverseButton>
-                <UiverseButton onDark onClick={() => onNavigateAuth('login')}>
+                <UiverseButton variant="vanta-secondary" onClick={() => onNavigateAuth('login')}>
                   <span>Sign in to vault</span>
                 </UiverseButton>
               </div>
@@ -360,10 +360,10 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
                   Every layer—from credential hashing and CSRF validation to SQLite write triggers and sandboxed previews—is engineered to fail closed and preserve evidence.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-4">
-                  <UiverseButton variant="primary" onDark onClick={() => onNavigateAuth('signup')}>
+                  <UiverseButton variant="vanta-primary" onClick={() => onNavigateAuth('signup')}>
                     Sign up
                   </UiverseButton>
-                  <UiverseButton onDark onClick={() => onNavigateAuth('login')}>
+                  <UiverseButton variant="vanta-secondary" onClick={() => onNavigateAuth('login')}>
                     Sign in
                   </UiverseButton>
                 </div>

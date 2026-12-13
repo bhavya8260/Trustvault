@@ -121,3 +121,44 @@
 .tv-uiverse-btn--on-dark:active:not(:disabled) {
   box-shadow: none;
 }
+
+.tv-uiverse-btn--vanta-primary {
+  color: #050c11;
+  background-color: #9cd9dc;
+  border-color: rgba(232, 223, 212, 0.55);
+  box-shadow: -3px -2px 12px 0px rgba(232, 223, 212, 0.22), 4px 3px 16px 0px rgba(156, 217, 220, 0.42);
+}
+
+.tv-uiverse-btn--vanta-primary:hover:not(:disabled) {
+  color: #050c11;
+  background-color: #b8e8ea;
+  box-shadow: -2px -1px 8px 0px rgba(232, 223, 212, 0.28), 2px 2px 10px 0px rgba(156, 217, 220, 0.56);
+}
+
+.tv-uiverse-btn--vanta-primary:active:not(:disabled) {
+  box-shadow: none;
+}
+
+.tv-uiverse-btn--vanta-secondary {
+  color: #f4efe8;
+  background-color: #0f232e;
+  border-color: rgba(156, 217, 220, 0.45);
+  box-shadow: -3px -2px 10px 0px rgba(156, 217, 220, 0.14), 4px 3px 14px 0px rgba(0, 0, 0, 0.65);
+}
+
+.tv-uiverse-btn--vanta-secondary:hover:not(:disabled) {
+  color: #ffffff;
+  background-color: #163241;
+  border-color: rgba(156, 217, 220, 0.78);
+  box-shadow: -2px -1px 6px 0px rgba(156, 217, 220, 0.2), 2px 2px 10px 0px rgba(0, 0, 0, 0.7);
+}
+
+.tv-uiverse-btn--vanta-secondary:active:not(:disabled) {
+  box-shadow: none;
+}
+
+.tv-uiverse-btn--vanta-primary:focus-visible,
+.tv-uiverse-btn--vanta-secondary:focus-visible {
+  outline: 2px solid #9cd9dc;
+  outline-offset: 2px;
+}
