@@ -26,7 +26,7 @@ import {
   logout,
 } from './lib/api';
 import type { AuthUser, OwnedDocument, SharedDocument, WorkspaceTab } from './types';
-import { AuthScreen } from './components/AuthScreen';
+import { LandingPage } from './components/LandingPage';
 import { UploadModal } from './components/UploadModal';
 import { ShareModal } from './components/ShareModal';
 import { DocumentViewerModal } from './components/DocumentViewerModal';
@@ -196,7 +196,7 @@ export default function App() {
 
   if (!user) {
     return (
-      <AuthScreen
+      <LandingPage
         pendingDocId={pendingDocId}
         onAuthenticated={(authenticatedUser) => {
           setUser(authenticatedUser);

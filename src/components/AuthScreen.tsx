@@ -1,15 +1,33 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Lock, ShieldCheck, KeyRound, FileCheck2 } from 'lucide-react';
 import { ApiError, fetchAuthStatus, login, signup } from '../lib/api';
 import type { AuthStatus, AuthUser } from '../types';
 
-interface AuthScreenProps {
+export interface AuthCardProps {
   onAuthenticated: (user: AuthUser) => void;
   pendingDocId: string | null;
+  mode?: 'login' | 'signup';
+  onModeChange?: (mode: 'login' | 'signup') => void;
+  focusSignal?: number;
 }
 
-export function AuthScreen({ onAuthenticated, pendingDocId }: AuthScreenProps) {
-  const [mode, setMode] = useState<'login' | 'signup'>('login');
+export function AuthCard({
+  onAuthenticated,
+  pendingDocId,
+  mode: controlledMode,
+  onModeChange,
+  focusSignal = 0,
+}: AuthCardProps) {
+  const [internalMode, setInternalMode] = useState<'login' | 'signup'>('login');
+  const mode = controlledMode ?? internalMode;
+  const setMode = (next: 'login' | 'signup') => {
+    if (onModeChange) {
+      onModeChange(next);
+    } else {
+      setInternalMode(next);
+    }
+  };
+
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -18,6 +36,8 @@ export function AuthScreen({ onAuthenticated, pendingDocId }: AuthScreenProps) {
   const [authStatus, setAuthStatus] = useState<AuthStatus | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const nameInputRef = useRef<HTMLInputElement | null>(null);
+  const emailInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     fetchAuthStatus()
@@ -26,6 +46,16 @@ export function AuthScreen({ onAuthenticated, pendingDocId }: AuthScreenProps) {
         setAuthStatus(null);
       });
   }, []);
+
+  useEffect(() => {
+    if (focusSignal > 0) {
+      if (mode === 'signup') {
+        nameInputRef.current?.focus();
+      } else {
+        emailInputRef.current?.focus();
+      }
+    }
+  }, [focusSignal, mode]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -73,6 +103,196 @@ export function AuthScreen({ onAuthenticated, pendingDocId }: AuthScreenProps) {
     }
   }
 
+  return (
+    <div className="w-full max-w-md">
+      {pendingDocId && (
+        <div className="mb-5 border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 rounded-md">
+          Sign in to verify your access to document{' '}
+          <span className="font-mono text-xs text-amber-950">{pendingDocId.slice(0, 12)}…</span>
+        </div>
+      )}
+
+      <div className="bg-white border border-slate-200 shadow-sm rounded-lg p-7 sm:p-8">
+        <div className="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
+          <div>
+            <h2 className="text-xl font-semibold text-slate-900">
+              {mode === 'login' ? 'Sign in to your vault' : 'Create your account'}
+            </h2>
+            <p className="text-sm text-slate-500 mt-1">
+              {mode === 'login'
+                ? 'Authenticate with your server-verified credentials.'
+                : 'Start with a private vault. Files remain hidden until shared.'}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-md mb-6" role="tablist" aria-label="Authentication mode">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === 'login'}
+            onClick={() => {
+              setMode('login');
+              setError(null);
+            }}
+            className={`flex-1 py-2 px-3 text-sm font-medium rounded transition-colors whitespace-nowrap ${
+              mode === 'login'
+                ? 'bg-white text-slate-900 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            Sign in
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === 'signup'}
+            onClick={() => {
+              setMode('signup');
+              setError(null);
+            }}
+            className={`flex-1 py-2 px-3 text-sm font-medium rounded transition-colors whitespace-nowrap ${
+              mode === 'signup'
+                ? 'bg-white text-slate-900 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            Register
+          </button>
+        </div>
+
+        {error && (
+          <div
+            role="alert"
+            className="mb-5 border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-800 rounded-md"
+          >
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+          {mode === 'signup' && (
+            <div>
+              <label htmlFor="auth-name" className="block text-sm font-medium text-slate-700 mb-1.5">
+                Full name
+              </label>
+              <input
+                ref={nameInputRef}
+                id="auth-name"
+                name="name"
+                type="text"
+                autoComplete="name"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Priya Nair"
+                className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
+              />
+            </div>
+          )}
+
+          <div>
+            <label htmlFor="auth-email" className="block text-sm font-medium text-slate-700 mb-1.5">
+              Work email
+            </label>
+            <input
+              ref={emailInputRef}
+              id="auth-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="name@company.com"
+              className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="auth-password" className="block text-sm font-medium text-slate-700 mb-1.5">
+              Password
+            </label>
+            <input
+              id="auth-password"
+              name="password"
+              type="password"
+              autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder={mode === 'signup' ? 'Minimum 8 characters' : 'Enter your password'}
+              className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
+            />
+          </div>
+
+          {mode === 'signup' && authStatus?.adminClaimAvailable && (
+            <div className="pt-2 border-t border-slate-200">
+              <label className="flex items-start gap-2.5 text-sm text-slate-700 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={claimAdmin}
+                  onChange={(e) => setClaimAdmin(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 border-slate-300 text-blue-700 focus:ring-blue-600"
+                />
+                <span>
+                  <span className="font-medium text-slate-900">
+                    {authStatus.requiresPasscode
+                      ? 'Register as workspace administrator'
+                      : 'Initialize first-run workspace administrator'}
+                  </span>
+                  <span className="block text-xs text-slate-500 mt-0.5">
+                    Grants workspace-wide audit log visibility. Locks automatically once claimed.
+                  </span>
+                </span>
+              </label>
+
+              {claimAdmin && authStatus.requiresPasscode && (
+                <div className="mt-3">
+                  <label
+                    htmlFor="auth-admin-passcode"
+                    className="block text-xs font-medium text-slate-700 mb-1"
+                  >
+                    Admin bootstrap passcode
+                  </label>
+                  <input
+                    id="auth-admin-passcode"
+                    type="password"
+                    value={adminPasscode}
+                    onChange={(e) => setAdminPasscode(e.target.value)}
+                    placeholder="Enter server-configured passcode"
+                    className="w-full h-9 px-3 text-sm bg-white border border-slate-300 rounded-md text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  />
+                </div>
+              )}
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={submitting}
+            className="w-full h-10 px-4 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-md disabled:opacity-60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 whitespace-nowrap cursor-pointer"
+          >
+            {submitting
+              ? mode === 'login'
+                ? 'Signing in…'
+                : 'Creating account…'
+              : mode === 'login'
+                ? 'Sign in'
+                : 'Create account'}
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+interface AuthScreenProps {
+  onAuthenticated: (user: AuthUser) => void;
+  pendingDocId: string | null;
+}
+
+export function AuthScreen({ onAuthenticated, pendingDocId }: AuthScreenProps) {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col lg:flex-row">
       {/* Left architectural security manifesto column */}
@@ -134,184 +354,7 @@ export function AuthScreen({ onAuthenticated, pendingDocId }: AuthScreenProps) {
 
       {/* Right authentication workspace */}
       <main className="flex-1 flex items-center justify-center px-6 py-12 lg:px-16">
-        <div className="w-full max-w-md">
-          {pendingDocId && (
-            <div className="mb-6 border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700">
-              Sign in to verify your access to document{' '}
-              <span className="font-mono text-xs text-slate-900">{pendingDocId.slice(0, 12)}…</span>
-            </div>
-          )}
-
-          <div className="bg-white border border-slate-200 p-8">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
-              <div>
-                <h2 className="text-xl font-semibold text-slate-900">
-                  {mode === 'login' ? 'Sign in to your vault' : 'Create your account'}
-                </h2>
-                <p className="text-sm text-slate-500 mt-1">
-                  {mode === 'login'
-                    ? 'Authenticate with your server-verified credentials.'
-                    : 'Start with a private vault. Files remain hidden until shared.'}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-md mb-6" role="tablist" aria-label="Authentication mode">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={mode === 'login'}
-                onClick={() => {
-                  setMode('login');
-                  setError(null);
-                }}
-                className={`flex-1 py-2 px-3 text-sm font-medium rounded transition-colors whitespace-nowrap ${
-                  mode === 'login'
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                Sign in
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={mode === 'signup'}
-                onClick={() => {
-                  setMode('signup');
-                  setError(null);
-                }}
-                className={`flex-1 py-2 px-3 text-sm font-medium rounded transition-colors whitespace-nowrap ${
-                  mode === 'signup'
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                Create account
-              </button>
-            </div>
-
-            {error && (
-              <div
-                role="alert"
-                className="mb-5 border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-800"
-              >
-                {error}
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-              {mode === 'signup' && (
-                <div>
-                  <label htmlFor="auth-name" className="block text-sm font-medium text-slate-700 mb-1.5">
-                    Full name
-                  </label>
-                  <input
-                    id="auth-name"
-                    name="name"
-                    type="text"
-                    autoComplete="name"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Priya Nair"
-                    className="w-full h-10 px-3 text-sm bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
-                  />
-                </div>
-              )}
-
-              <div>
-                <label htmlFor="auth-email" className="block text-sm font-medium text-slate-700 mb-1.5">
-                  Work email
-                </label>
-                <input
-                  id="auth-email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@company.com"
-                  className="w-full h-10 px-3 text-sm bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="auth-password" className="block text-sm font-medium text-slate-700 mb-1.5">
-                  Password
-                </label>
-                <input
-                  id="auth-password"
-                  name="password"
-                  type="password"
-                  autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder={mode === 'signup' ? 'Minimum 8 characters' : 'Enter your password'}
-                  className="w-full h-10 px-3 text-sm bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
-                />
-              </div>
-
-              {mode === 'signup' && authStatus?.adminClaimAvailable && (
-                <div className="pt-2 border-t border-slate-200">
-                  <label className="flex items-start gap-2.5 text-sm text-slate-700 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={claimAdmin}
-                      onChange={(e) => setClaimAdmin(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 border-slate-300 text-blue-700 focus:ring-blue-600"
-                    />
-                    <span>
-                      <span className="font-medium text-slate-900">
-                        {authStatus.requiresPasscode
-                          ? 'Register as workspace administrator'
-                          : 'Initialize first-run workspace administrator'}
-                      </span>
-                      <span className="block text-xs text-slate-500 mt-0.5">
-                        Grants workspace-wide audit log visibility. Locks automatically once claimed.
-                      </span>
-                    </span>
-                  </label>
-
-                  {claimAdmin && authStatus.requiresPasscode && (
-                    <div className="mt-3">
-                      <label
-                        htmlFor="auth-admin-passcode"
-                        className="block text-xs font-medium text-slate-700 mb-1"
-                      >
-                        Admin bootstrap passcode
-                      </label>
-                      <input
-                        id="auth-admin-passcode"
-                        type="password"
-                        value={adminPasscode}
-                        onChange={(e) => setAdminPasscode(e.target.value)}
-                        placeholder="Enter server-configured passcode"
-                        className="w-full h-9 px-3 text-sm bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
-                      />
-                    </div>
-                  )}
-                </div>
-              )}
-
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full h-10 px-4 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 whitespace-nowrap"
-              >
-                {submitting
-                  ? mode === 'login'
-                    ? 'Signing in…'
-                    : 'Creating account…'
-                  : mode === 'login'
-                    ? 'Sign in'
-                    : 'Create account'}
-              </button>
-            </form>
-          </div>
-        </div>
+        <AuthCard onAuthenticated={onAuthenticated} pendingDocId={pendingDocId} />
       </main>
     </div>
   );
