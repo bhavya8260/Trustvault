@@ -12,8 +12,6 @@ import {
   UploadCloud,
   UserCheck,
 } from 'lucide-react';
-import { SectionVantaRiftGameplay } from '../shaders/aura-weekly-november-2026/SectionVantaRiftGameplay';
-import '../shaders/threeui.css';
 import { UiverseButton } from './UiverseButton';
 
 interface LandingPageProps {
@@ -121,9 +119,6 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
           >
             <a href="#guarantees" className="hover:text-[#9cd9dc] transition-colors">
               Security Guarantees
-            </a>
-            <a href="#interactive-showcase" className="hover:text-[#9cd9dc] transition-colors">
-              Interactive Scene
             </a>
             <a href="#workflow" className="hover:text-[#9cd9dc] transition-colors">
               How It Works
@@ -246,29 +241,6 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
                   </button>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ThreeUI SectionVantaRiftGameplay Interactive Showcase */}
-        <section id="interactive-showcase" className="py-12 sm:py-16 bg-[#050c11] border-b border-[#d8dcd5]/20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-              <div>
-                <p className="text-xs font-mono uppercase tracking-widest text-[#9cd9dc]">
-                  Vanta Rift · Interactive System Tabs
-                </p>
-                <h2 className="mt-1.5 text-2xl sm:text-3xl font-semibold tracking-tight text-[#f6f1ea]">
-                  Explore, command, and verify in real time
-                </h2>
-              </div>
-              <p className="text-xs font-mono uppercase tracking-wider text-[#b7c5ca]">
-                Keyboard navigable · ArrowLeft / ArrowRight / Home / End
-              </p>
-            </div>
-
-            <div className="shader-frame w-full h-[860px] sm:h-[820px] lg:h-[740px] rounded-lg overflow-hidden border border-[#9cd9dc]/25 bg-[#050c11] shadow-2xl">
-              <SectionVantaRiftGameplay />
             </div>
           </div>
         </section>
