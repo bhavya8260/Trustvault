@@ -12,6 +12,7 @@ import {
   UploadCloud,
   UserCheck,
 } from 'lucide-react';
+import { UiverseButton } from './UiverseButton';
 
 interface LandingPageProps {
   onNavigateAuth: (mode: 'login' | 'signup') => void;
@@ -124,21 +125,13 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => onNavigateAuth('login')}
-              className="h-9 px-3.5 text-sm font-medium text-slate-700 hover:text-slate-900 border border-slate-300 bg-white hover:bg-slate-50 rounded-md transition-colors whitespace-nowrap cursor-pointer"
-            >
+          <div className="flex items-center gap-3 shrink-0">
+            <UiverseButton size="sm" onClick={() => onNavigateAuth('login')}>
               Sign in
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigateAuth('signup')}
-              className="h-9 px-4 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors whitespace-nowrap cursor-pointer"
-            >
+            </UiverseButton>
+            <UiverseButton size="sm" onClick={() => onNavigateAuth('signup')}>
               Sign up
-            </button>
+            </UiverseButton>
           </div>
         </div>
       </header>
@@ -161,22 +154,26 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
                 TrustVault keeps every uploaded file private until explicitly shared. Permissions are verified on every request, revocations take effect immediately across every link, and every security event is recorded in a hash-chained append-only ledger.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => onNavigateAuth('signup')}
-                  className="inline-flex items-center gap-2 h-11 px-5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-md transition-colors cursor-pointer"
-                >
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <UiverseButton onDark onClick={() => onNavigateAuth('signup')}>
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    fill="none"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                  </svg>
                   <span>Create free account</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigateAuth('login')}
-                  className="inline-flex items-center gap-2 h-11 px-5 text-sm font-medium text-slate-100 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-md transition-colors cursor-pointer"
-                >
+                </UiverseButton>
+                <UiverseButton onDark onClick={() => onNavigateAuth('login')}>
                   <span>Sign in to vault</span>
-                </button>
+                </UiverseButton>
               </div>
 
               <ul className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-8 border-t border-slate-800 text-sm text-slate-300">
@@ -349,21 +346,13 @@ export function LandingPage({ onNavigateAuth }: LandingPageProps) {
                 <p className="mt-3 text-slate-600 leading-relaxed">
                   Every layer—from credential hashing and CSRF validation to SQLite write triggers and sandboxed previews—is engineered to fail closed and preserve evidence.
                 </p>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <button
-                    type="button"
-                    onClick={() => onNavigateAuth('signup')}
-                    className="h-10 px-4 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors cursor-pointer"
-                  >
+                <div className="mt-6 flex flex-wrap gap-4">
+                  <UiverseButton onClick={() => onNavigateAuth('signup')}>
                     Sign up
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateAuth('login')}
-                    className="h-10 px-4 text-sm font-medium text-slate-700 border border-slate-300 bg-white hover:bg-slate-50 rounded-md transition-colors cursor-pointer"
-                  >
+                  </UiverseButton>
+                  <UiverseButton onClick={() => onNavigateAuth('login')}>
                     Sign in
-                  </button>
+                  </UiverseButton>
                 </div>
               </div>
 

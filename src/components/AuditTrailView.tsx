@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { RefreshCw, ShieldCheck, ShieldAlert, Search, X } from 'lucide-react';
 import { ApiError, fetchAuditTrail, formatTimestamp, verifyAuditChainApi } from '../lib/api';
 import type { AuditEntry, ChainVerification } from '../types';
+import { UiverseButton } from './UiverseButton';
 
 interface AuditTrailViewProps {
   documentFilterId: string | null;
@@ -137,27 +138,21 @@ export function AuditTrailView({
         </div>
 
         <div className="flex items-center gap-2.5 shrink-0">
-          <button
-            type="button"
+          <UiverseButton
+            size="sm"
             onClick={() => {
               loadAudit();
               runVerification();
             }}
             disabled={loading || verifying}
-            className="h-9 px-3.5 text-sm font-medium text-slate-700 border border-slate-300 bg-white hover:bg-slate-50 inline-flex items-center gap-2 whitespace-nowrap"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
             Refresh
-          </button>
-          <button
-            type="button"
-            onClick={runVerification}
-            disabled={verifying}
-            className="h-9 px-4 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 inline-flex items-center gap-2 whitespace-nowrap"
-          >
-            <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+          </UiverseButton>
+          <UiverseButton size="sm" onClick={runVerification} disabled={verifying}>
+            <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
             {verifying ? 'Verifying Chain…' : 'Verify Hash Chain'}
-          </button>
+          </UiverseButton>
         </div>
       </div>
 

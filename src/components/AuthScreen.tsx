@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Lock, ShieldCheck, KeyRound, FileCheck2 } from 'lucide-react';
 import { ApiError, fetchAuthStatus, login, signup } from '../lib/api';
 import type { AuthStatus, AuthUser } from '../types';
+import { UiverseButton } from './UiverseButton';
 
 export interface AuthCardProps {
   onAuthenticated: (user: AuthUser) => void;
@@ -268,11 +269,7 @@ export function AuthCard({
             </div>
           )}
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full h-10 px-4 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-md disabled:opacity-60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 whitespace-nowrap cursor-pointer"
-          >
+          <UiverseButton type="submit" fullWidth disabled={submitting}>
             {submitting
               ? mode === 'login'
                 ? 'Signing in…'
@@ -280,7 +277,7 @@ export function AuthCard({
               : mode === 'login'
                 ? 'Sign in'
                 : 'Create account'}
-          </button>
+          </UiverseButton>
         </form>
       </div>
     </div>

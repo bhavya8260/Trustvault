@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ShieldCheck, RefreshCw } from 'lucide-react';
 import { verifyAuditChainApi } from '../lib/api';
 import type { AuthUser, ChainVerification } from '../types';
+import { UiverseButton } from './UiverseButton';
 
 interface SecurityOverviewViewProps {
   user: AuthUser;
@@ -71,15 +72,10 @@ export function SecurityOverviewView({ user, ownedCount, sharedCount }: Security
             Live server-enforced guarantees protecting documents and audit records in this workspace.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={refreshVerification}
-          disabled={verifying}
-          className="h-9 px-4 text-sm font-medium text-slate-700 border border-slate-300 bg-white hover:bg-slate-50 inline-flex items-center gap-2 whitespace-nowrap shrink-0"
-        >
+        <UiverseButton size="sm" onClick={refreshVerification} disabled={verifying} className="shrink-0">
           <RefreshCw className={`w-3.5 h-3.5 ${verifying ? 'animate-spin' : ''}`} aria-hidden="true" />
           Re-verify Ledger
-        </button>
+        </UiverseButton>
       </div>
 
       {/* Real Workspace Summary Strip */}

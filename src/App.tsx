@@ -33,6 +33,7 @@ import { ShareModal } from './components/ShareModal';
 import { DocumentViewerModal } from './components/DocumentViewerModal';
 import { AuditTrailView } from './components/AuditTrailView';
 import { SecurityOverviewView } from './components/SecurityOverviewView';
+import { UiverseButton } from './components/UiverseButton';
 
 type UnauthedRoute = 'landing' | 'login' | 'signup';
 
@@ -349,14 +350,10 @@ export default function App() {
             {user.role === 'admin' ? 'Workspace Administrator' : 'Vault Member'}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="w-full h-9 px-3 text-xs font-medium text-slate-700 hover:text-slate-900 border border-slate-300 bg-white hover:bg-slate-50 inline-flex items-center justify-center gap-2 whitespace-nowrap"
-        >
+        <UiverseButton size="sm" fullWidth onClick={handleLogout}>
           <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
           Sign out
-        </button>
+        </UiverseButton>
       </div>
     </div>
   );
@@ -403,14 +400,10 @@ export default function App() {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setUploadOpen(true)}
-            className="h-9 px-4 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
-          >
-            <Upload className="w-4 h-4" aria-hidden="true" />
+          <UiverseButton size="sm" onClick={() => setUploadOpen(true)} className="shrink-0">
+            <Upload className="w-3.5 h-3.5" aria-hidden="true" />
             Upload Document
-          </button>
+          </UiverseButton>
         </header>
 
         {/* Main Viewport */}
@@ -493,14 +486,10 @@ export default function App() {
                       : 'Try clearing your search filter to see all documents you own.'}
                   </p>
                   {ownedDocs.length === 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setUploadOpen(true)}
-                      className="mt-5 h-9 px-4 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 inline-flex items-center gap-2 whitespace-nowrap"
-                    >
+                    <UiverseButton className="mt-5" onClick={() => setUploadOpen(true)}>
                       <Upload className="w-4 h-4" aria-hidden="true" />
                       Upload First Document
-                    </button>
+                    </UiverseButton>
                   )}
                 </div>
               ) : (
@@ -527,49 +516,45 @@ export default function App() {
                           </p>
                         </div>
                         <div className="flex flex-wrap items-center gap-2 pt-1">
-                          <button
-                            type="button"
+                          <UiverseButton
+                            size="sm"
                             onClick={() => setViewingDocId(doc.id)}
                             aria-label={`View "${doc.title}"`}
-                            className="h-9 px-3 text-xs font-medium text-slate-700 border border-slate-300 bg-white inline-flex items-center gap-1.5 whitespace-nowrap"
                           >
                             <Eye className="w-3.5 h-3.5" aria-hidden="true" />
                             View
-                          </button>
-                          <button
-                            type="button"
+                          </UiverseButton>
+                          <UiverseButton
+                            size="sm"
                             onClick={() => handleDownload(doc.id, doc.original_filename)}
                             aria-label={`Download "${doc.title}"`}
-                            className="h-9 px-3 text-xs font-medium text-slate-700 border border-slate-300 bg-white inline-flex items-center gap-1.5 whitespace-nowrap"
                           >
                             <Download className="w-3.5 h-3.5" aria-hidden="true" />
                             Download
-                          </button>
-                          <button
-                            type="button"
+                          </UiverseButton>
+                          <UiverseButton
+                            size="sm"
                             onClick={() => setSharingDoc(doc)}
                             aria-label={`Share "${doc.title}"`}
-                            className="h-9 px-3 text-xs font-medium text-blue-700 border border-blue-200 bg-white inline-flex items-center gap-1.5 whitespace-nowrap"
                           >
                             <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
                             Share
-                          </button>
-                          <button
-                            type="button"
+                          </UiverseButton>
+                          <UiverseButton
+                            size="sm"
                             onClick={() => openDocumentAudit(doc)}
                             aria-label={`Audit log for "${doc.title}"`}
-                            className="h-9 px-3 text-xs font-medium text-slate-700 border border-slate-300 bg-white whitespace-nowrap"
                           >
                             Audit
-                          </button>
-                          <button
-                            type="button"
+                          </UiverseButton>
+                          <UiverseButton
+                            size="sm"
                             onClick={() => setConfirmDeleteDoc(doc)}
                             aria-label={`Delete "${doc.title}"`}
-                            className="h-9 px-2.5 text-xs font-medium text-red-700 border border-red-200 bg-white inline-flex items-center justify-center"
+                            className="!text-red-700"
                           >
                             <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                          </button>
+                          </UiverseButton>
                         </div>
                       </div>
                     ))}
@@ -613,50 +598,46 @@ export default function App() {
                               {formatTimestamp(doc.created_at)}
                             </td>
                             <td className="py-3 px-4 text-right whitespace-nowrap">
-                              <div className="inline-flex items-center gap-1.5">
-                                <button
-                                  type="button"
+                              <div className="inline-flex items-center gap-2">
+                                <UiverseButton
+                                  size="sm"
                                   onClick={() => setViewingDocId(doc.id)}
                                   aria-label={`View "${doc.title}"`}
-                                  className="h-8 px-2.5 text-xs font-medium text-slate-700 hover:text-slate-900 border border-slate-300 bg-white hover:bg-slate-50 inline-flex items-center gap-1 whitespace-nowrap"
                                 >
                                   <Eye className="w-3.5 h-3.5" aria-hidden="true" />
                                   View
-                                </button>
-                                <button
-                                  type="button"
+                                </UiverseButton>
+                                <UiverseButton
+                                  size="sm"
                                   onClick={() => handleDownload(doc.id, doc.original_filename)}
                                   aria-label={`Download "${doc.title}"`}
-                                  className="h-8 px-2.5 text-xs font-medium text-slate-700 hover:text-slate-900 border border-slate-300 bg-white hover:bg-slate-50 inline-flex items-center gap-1 whitespace-nowrap"
                                 >
                                   <Download className="w-3.5 h-3.5" aria-hidden="true" />
                                   Download
-                                </button>
-                                <button
-                                  type="button"
+                                </UiverseButton>
+                                <UiverseButton
+                                  size="sm"
                                   onClick={() => setSharingDoc(doc)}
                                   aria-label={`Share "${doc.title}"`}
-                                  className="h-8 px-2.5 text-xs font-medium text-blue-700 hover:bg-blue-50 border border-blue-200 bg-white inline-flex items-center gap-1 whitespace-nowrap"
                                 >
                                   <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
                                   Share
-                                </button>
-                                <button
-                                  type="button"
+                                </UiverseButton>
+                                <UiverseButton
+                                  size="sm"
                                   onClick={() => openDocumentAudit(doc)}
                                   aria-label={`Audit log for "${doc.title}"`}
-                                  className="h-8 px-2.5 text-xs font-medium text-slate-700 hover:text-slate-900 border border-slate-300 bg-white hover:bg-slate-50 whitespace-nowrap"
                                 >
                                   Audit
-                                </button>
-                                <button
-                                  type="button"
+                                </UiverseButton>
+                                <UiverseButton
+                                  size="sm"
                                   onClick={() => setConfirmDeleteDoc(doc)}
                                   aria-label={`Delete "${doc.title}"`}
-                                  className="h-8 px-2 text-xs font-medium text-red-700 hover:bg-red-50 border border-red-200 bg-white inline-flex items-center justify-center"
+                                  className="!text-red-700"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                                </button>
+                                </UiverseButton>
                               </div>
                             </td>
                           </tr>
@@ -734,25 +715,23 @@ export default function App() {
                           </p>
                         </div>
                         <div className="flex flex-wrap items-center gap-2 pt-1">
-                          <button
-                            type="button"
+                          <UiverseButton
+                            size="sm"
                             onClick={() => setViewingDocId(doc.id)}
                             aria-label={`View "${doc.title}"`}
-                            className="h-9 px-3 text-xs font-medium text-slate-700 border border-slate-300 bg-white inline-flex items-center gap-1.5 whitespace-nowrap"
                           >
                             <Eye className="w-3.5 h-3.5" aria-hidden="true" />
                             View
-                          </button>
+                          </UiverseButton>
                           {doc.permission === 'download' ? (
-                            <button
-                              type="button"
+                            <UiverseButton
+                              size="sm"
                               onClick={() => handleDownload(doc.id, doc.original_filename)}
                               aria-label={`Download "${doc.title}"`}
-                              className="h-9 px-3 text-xs font-medium text-blue-700 border border-blue-200 bg-white inline-flex items-center gap-1.5 whitespace-nowrap"
                             >
                               <Download className="w-3.5 h-3.5" aria-hidden="true" />
                               Download
-                            </button>
+                            </UiverseButton>
                           ) : (
                             <span className="text-xs text-slate-400 px-1">Download restricted</span>
                           )}
@@ -799,26 +778,24 @@ export default function App() {
                               {formatTimestamp(doc.granted_at)}
                             </td>
                             <td className="py-3 px-4 text-right whitespace-nowrap">
-                              <div className="inline-flex items-center gap-1.5">
-                                <button
-                                  type="button"
+                              <div className="inline-flex items-center gap-2">
+                                <UiverseButton
+                                  size="sm"
                                   onClick={() => setViewingDocId(doc.id)}
                                   aria-label={`View "${doc.title}"`}
-                                  className="h-8 px-2.5 text-xs font-medium text-slate-700 hover:text-slate-900 border border-slate-300 bg-white hover:bg-slate-50 inline-flex items-center gap-1 whitespace-nowrap"
                                 >
                                   <Eye className="w-3.5 h-3.5" aria-hidden="true" />
                                   View
-                                </button>
+                                </UiverseButton>
                                 {doc.permission === 'download' ? (
-                                  <button
-                                    type="button"
+                                  <UiverseButton
+                                    size="sm"
                                     onClick={() => handleDownload(doc.id, doc.original_filename)}
                                     aria-label={`Download "${doc.title}"`}
-                                    className="h-8 px-2.5 text-xs font-medium text-blue-700 hover:bg-blue-50 border border-blue-200 bg-white inline-flex items-center gap-1 whitespace-nowrap"
                                   >
                                     <Download className="w-3.5 h-3.5" aria-hidden="true" />
                                     Download
-                                  </button>
+                                  </UiverseButton>
                                 ) : (
                                   <span className="text-xs text-slate-400 px-2">Download restricted</span>
                                 )}
@@ -902,23 +879,18 @@ export default function App() {
             <p className="text-sm text-slate-600 leading-relaxed">
               This permanently removes the file from vault storage and revokes all active shares. Historical audit log entries for this document remain intact in the append-only ledger.
             </p>
-            <div className="flex items-center justify-end gap-2.5 pt-2">
-              <button
-                type="button"
-                disabled={deleting}
-                onClick={() => setConfirmDeleteDoc(null)}
-                className="h-9 px-4 text-sm font-medium text-slate-700 border border-slate-300 bg-white hover:bg-slate-50 whitespace-nowrap"
-              >
+            <div className="flex items-center justify-end gap-3 pt-2">
+              <UiverseButton size="sm" disabled={deleting} onClick={() => setConfirmDeleteDoc(null)}>
                 Cancel
-              </button>
-              <button
-                type="button"
+              </UiverseButton>
+              <UiverseButton
+                size="sm"
                 disabled={deleting}
                 onClick={handleConfirmDelete}
-                className="h-9 px-4 text-sm font-medium text-white bg-red-700 hover:bg-red-800 disabled:opacity-60 whitespace-nowrap"
+                className="!text-red-700"
               >
                 {deleting ? 'Deleting…' : 'Delete Permanently'}
-              </button>
+              </UiverseButton>
             </div>
           </div>
         </div>

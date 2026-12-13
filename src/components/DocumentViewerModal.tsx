@@ -9,6 +9,7 @@ import {
   formatTimestamp,
 } from '../lib/api';
 import type { DocumentDetailResponse } from '../types';
+import { UiverseButton } from './UiverseButton';
 
 interface DocumentViewerModalProps {
   documentId: string | null;
@@ -181,15 +182,10 @@ export function DocumentViewerModal({
 
           <div className="flex items-center gap-2 shrink-0">
             {detail && detail.canDownload && (
-              <button
-                type="button"
-                onClick={handleDownload}
-                disabled={downloading}
-                className="h-9 px-3.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 inline-flex items-center gap-1.5 whitespace-nowrap"
-              >
-                <Download className="w-4 h-4" aria-hidden="true" />
+              <UiverseButton size="sm" onClick={handleDownload} disabled={downloading}>
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
                 {downloading ? 'Downloading…' : 'Download'}
-              </button>
+              </UiverseButton>
             )}
             <button
               type="button"
@@ -267,14 +263,10 @@ export function DocumentViewerModal({
                     Binary file ({detail.document.mime_type}) cannot be rendered as inline text.
                   </p>
                   {detail.canDownload ? (
-                    <button
-                      type="button"
-                      onClick={handleDownload}
-                      className="mt-5 h-9 px-4 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 inline-flex items-center gap-2 whitespace-nowrap"
-                    >
+                    <UiverseButton className="mt-5" onClick={handleDownload}>
                       <Download className="w-4 h-4" aria-hidden="true" />
                       Download file
-                    </button>
+                    </UiverseButton>
                   ) : (
                     <p className="mt-4 text-xs text-amber-800 flex items-center gap-1.5">
                       <Lock className="w-3.5 h-3.5" aria-hidden="true" />

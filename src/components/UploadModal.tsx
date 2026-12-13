@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Upload, X, FileText } from 'lucide-react';
 import { ApiError, formatBytes, uploadDocument } from '../lib/api';
 import type { OwnedDocument } from '../types';
+import { UiverseButton } from './UiverseButton';
 
 interface UploadModalProps {
   open: boolean;
@@ -189,21 +190,12 @@ export function UploadModal({ open, onClose, onUploaded }: UploadModalProps) {
           </p>
 
           <div className="flex items-center justify-end gap-3 pt-2 border-t border-slate-200">
-            <button
-              type="button"
-              onClick={onClose}
-              disabled={uploading}
-              className="h-9 px-4 text-sm font-medium text-slate-700 hover:text-slate-900 border border-slate-300 bg-white whitespace-nowrap"
-            >
+            <UiverseButton size="sm" onClick={onClose} disabled={uploading}>
               Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={uploading || !file}
-              className="h-9 px-4 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-50 transition-colors whitespace-nowrap"
-            >
+            </UiverseButton>
+            <UiverseButton type="submit" size="sm" disabled={uploading || !file}>
               {uploading ? 'Uploading…' : 'Upload to Vault'}
-            </button>
+            </UiverseButton>
           </div>
         </form>
       </div>

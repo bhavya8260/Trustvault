@@ -10,6 +10,7 @@ import {
   updateDocumentShare,
 } from '../lib/api';
 import type { OwnedDocument, ShareItem, SharePermission } from '../types';
+import { UiverseButton } from './UiverseButton';
 
 interface ShareModalProps {
   document: OwnedDocument | null;
@@ -201,14 +202,10 @@ export function ShareModal({ document: doc, onClose, onSharesChanged }: ShareMod
                   <option value="download">View &amp; Download</option>
                 </select>
               </div>
-              <button
-                type="submit"
-                disabled={submitting}
-                className="h-10 px-4 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
-              >
+              <UiverseButton type="submit" size="sm" disabled={submitting} className="shrink-0">
                 <UserPlus className="w-4 h-4" aria-hidden="true" />
                 {submitting ? 'Granting…' : 'Grant Access'}
-              </button>
+              </UiverseButton>
             </div>
             <p className="text-xs text-slate-500">
               View-only recipients can preview inline; direct download requests are blocked on the server with 403 Forbidden.
@@ -222,11 +219,7 @@ export function ShareModal({ document: doc, onClose, onSharesChanged }: ShareMod
                 <span className="text-xs font-medium text-slate-700 block">Direct document URL</span>
                 <span className="text-xs font-mono text-slate-500 truncate block">{directDocumentUrl}</span>
               </div>
-              <button
-                type="button"
-                onClick={() => copyText('direct', directDocumentUrl)}
-                className="h-8 px-3 text-xs font-medium text-slate-700 border border-slate-300 bg-white hover:bg-slate-50 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
-              >
+              <UiverseButton size="sm" onClick={() => copyText('direct', directDocumentUrl)} className="shrink-0">
                 {copiedKey === 'direct' ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
@@ -238,7 +231,7 @@ export function ShareModal({ document: doc, onClose, onSharesChanged }: ShareMod
                     Copy link
                   </>
                 )}
-              </button>
+              </UiverseButton>
             </div>
 
             {latestTokenLink && (
@@ -307,15 +300,15 @@ export function ShareModal({ document: doc, onClose, onSharesChanged }: ShareMod
                         <option value="view">View only</option>
                         <option value="download">View &amp; Download</option>
                       </select>
-                      <button
-                        type="button"
+                      <UiverseButton
+                        size="sm"
                         disabled={busyUserId === share.recipient_user_id}
                         onClick={() => handleRevoke(share.recipient_user_id)}
                         aria-label={`Revoke access for ${share.recipient_email}`}
-                        className="h-8 px-3 text-xs font-medium text-red-700 hover:bg-red-50 border border-red-200 transition-colors whitespace-nowrap disabled:opacity-50"
+                        className="!text-red-700"
                       >
                         Revoke
-                      </button>
+                      </UiverseButton>
                     </div>
                   </div>
                 ))}
